@@ -81,20 +81,37 @@
                 0 0 4px rgba(0,0,0,0.8);
         }
         
-        th.th-default, td.col-default:not(.na-cell):not(.empty-cell) { 
+        /* Default Header & Rarity-Specific Default Cell Backgrounds */
+        th.th-default { 
             background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), #46165d; 
         }
-        th.th-fortune, td.col-fortune:not(.na-cell):not(.empty-cell) { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/jeweled.webp');
-            background-size: cover; background-position: center; border: 1px solid #b87c00;
+        tr.rarity-row-Rare td.col-default:not(.na-cell):not(.empty-cell) {
+            background: linear-gradient(180deg, #104273 0, transparent 100%), #111;
+            border: 1px solid #104273;
         }
-        th.th-cursed, td.col-cursed:not(.na-cell):not(.empty-cell) { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/cursed.webp');
-            background-size: cover; background-position: center; border: 1px solid #330044;
+        tr.rarity-row-Epic td.col-default:not(.na-cell):not(.empty-cell) {
+            background: linear-gradient(180deg, #4d1566 0, transparent 100%), #111;
+            border: 1px solid #4d1566;
         }
-        th.th-gold, td.col-gold:not(.na-cell):not(.empty-cell) { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/gold.webp');
-            border: 1px solid #b8860b;
+        tr.rarity-row-Legendary td.col-default:not(.na-cell):not(.empty-cell) {
+            background: linear-gradient(rgb(116, 62, 10) 0px, transparent 100%), #111;
+            border: 1px solid rgb(116, 62, 10);
+        }
+        tr.rarity-row-Mythic td.col-default:not(.na-cell):not(.empty-cell) {
+            background: linear-gradient(180deg, #a89442 0, transparent 100%), #111;
+            border: 1px solid #a89442;
+        }
+
+        /* Infinite Header & Cell Backgrounds */
+        th.th-infinite, td.col-infinite:not(.na-cell):not(.empty-cell) { 
+            background: linear-gradient(rgb(74, 127, 158) 0px, rgb(140, 74, 125) 50%, transparent 100%), #111;
+            border: 1px solid rgb(140, 74, 125);
+        }
+
+        /* Special Header & Cell Backgrounds */
+        th.th-special, td.col-special:not(.na-cell):not(.empty-cell) { 
+            background: linear-gradient(rgb(58, 42, 158) 0px, rgb(91, 47, 143) 45%, transparent 100%), #111;
+            border: 1px solid rgb(91, 47, 143);
         }
 
         .section-header-row th { margin-top: 20px; }
@@ -124,7 +141,7 @@
             font-weight: bold; 
             background-color: transparent; 
             color: #111; 
-            width: 32%; 
+            width: 34%; 
             position: relative; 
             overflow: visible;
         }
@@ -173,17 +190,32 @@
             position: relative; z-index: 2; overflow: hidden; 
         }
 
-        .variant-hover-container.col-default .variant-hover-inner { background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), #46165d; }
-        .variant-hover-container.col-fortune .variant-hover-inner { background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/jeweled.webp'); background-size: cover; background-position: center; }
-        .variant-hover-container.col-cursed .variant-hover-inner { background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/cursed.webp'); background-size: cover; background-position: center; }
-        .variant-hover-container.col-gold .variant-hover-inner { background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), linear-gradient(135deg, #ffd700 0%, #d4af37 50%, #996515 100%); }
+        /* Hover Preview Backgrounds */
+        tr.rarity-row-Rare .variant-hover-container.col-default .variant-hover-inner { 
+            background: linear-gradient(180deg, #104273 0, transparent 100%), #111; 
+        }
+        tr.rarity-row-Epic .variant-hover-container.col-default .variant-hover-inner { 
+            background: linear-gradient(180deg, #4d1566 0, transparent 100%), #111; 
+        }
+        tr.rarity-row-Legendary .variant-hover-container.col-default .variant-hover-inner { 
+            background: linear-gradient(rgb(116, 62, 10) 0px, transparent 100%), #111; 
+        }
+        tr.rarity-row-Mythic .variant-hover-container.col-default .variant-hover-inner { 
+            background: linear-gradient(180deg, #a89442 0, transparent 100%), #111; 
+        }
+        .variant-hover-container.col-infinite .variant-hover-inner { 
+            background: linear-gradient(rgb(74, 127, 158) 0px, rgb(140, 74, 125) 50%, transparent 100%), #111; 
+        }
+        .variant-hover-container.col-special .variant-hover-inner { 
+            background: linear-gradient(rgb(58, 42, 158) 0px, rgb(91, 47, 143) 45%, transparent 100%), #111; 
+        }
 
         .variant-hover-photo { position: relative; z-index: 5; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 15px rgba(255, 255, 255, 1.5)); }
 
         .image-modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); justify-content: center; align-items: center; }
         .image-modal img { max-width: 90%; max-height: 90%; border-radius: 8px; box-shadow: 0 5px 25px rgba(0,0,0,0.9); background: black; padding: 10px; }
 
-        .checkbox-cell { transition: background 0.2s ease, box-shadow 0.2s ease; width: 17%; position: relative; }
+        .checkbox-cell { transition: background 0.2s ease, box-shadow 0.2s ease; width: 22%; position: relative; }
         .checkbox-cell:hover { z-index: 999; }
         
         .checkbox-container { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; position: relative; z-index: 3;}
@@ -250,7 +282,7 @@
 
         td.sprite-name-cell.row-complete { background-color: #fff3cd !important; color: #856404; }
         
-        /* Updated Mastery Crown Image Styling */
+        /* Mastery Crown Image Styling */
         .mastery-crown {
             width: 28px;
             height: 28px;
@@ -357,7 +389,7 @@
 </head>
 <body>
     <h1>Fortnite Sprites Checklist</h1>
-    <div class="chaptertitle">Chapter 7: Mini Season</div>
+    <div class="chaptertitle">Chapter 8: Season 1</div>
     <div class="subtitle">Progress auto-saves locally to your browser</div>
 
     <div class="top-controls">
@@ -369,19 +401,18 @@
             <tr>
                 <th>Sprite Name</th>
                 <th class="th-default filter-header" onclick="toggleFilter('default')" title="Click to filter unchecked">Default</th>
-                <th class="th-fortune filter-header" onclick="toggleFilter('fortune')" title="Click to filter unchecked">Fortune</th>
-                <th class="th-cursed filter-header" onclick="toggleFilter('cursed')" title="Click to filter unchecked">Cursed</th>
-                <th class="th-gold filter-header" onclick="toggleFilter('gold')" title="Click to filter unchecked">Gold</th>
+                <th class="th-infinite filter-header" onclick="toggleFilter('infinite')" title="Click to filter unchecked">Infinite</th>
+                <th class="th-special filter-header" onclick="toggleFilter('special')" title="Click to filter unchecked">Special</th>
             </tr>
-            <tr class="card-spacer"><td colspan="5"></td></tr>
+            <tr class="card-spacer"><td colspan="4"></td></tr>
         </thead>
         <tbody id="checklist-table-body"></tbody>
         <tbody id="completed-header" style="display: none;">
-            <tr class="card-spacer"><td colspan="5"></td></tr>
+            <tr class="card-spacer"><td colspan="4"></td></tr>
             <tr class="section-header-row completed-header-bg">
-                <th colspan="5">Mastered Sprites</th>
+                <th colspan="4">Mastered Sprites</th>
             </tr>
-            <tr class="card-spacer"><td colspan="5"></td></tr>
+            <tr class="card-spacer"><td colspan="4"></td></tr>
         </tbody>
         <tbody id="completed-table-body"></tbody>
     </table>
@@ -394,26 +425,19 @@
 
     <script>
         const sprites = [
-            { name: "Halfpeel'd", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_PeelyBones_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_PeelyBones_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_PeelyBones_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_PeelyBones_LiquidGold_L.webp" } },
-            { name: "Re-Pete", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Parrot_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Parrot_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Parrot_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Parrot_LiquidGold_L.webp" } },
-            { name: "Barry O'Fish", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_BarrelOfFish_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_BarrelOfFish_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_BarrelOfFish_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_BarrelOfFish_LiquidGold_L.webp" } },
-			{ name: "Wayfinder", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Compass_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Compass_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Compass_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Compass_LiquidGold_L.webp" } },
-            { name: "Chester", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_TreasureChest_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_TreasureChest_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_TreasureChest_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_TreasureChest_LiquidGold_L.webp" } },
-            { name: "Kelper", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_UnbotheredFish_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_UnbotheredFish_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_UnbotheredFish_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_UnbotheredFish_LiquidGold_L.webp" } },
-            { name: "Exmarks", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_TreasureMap_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_TreasureMap_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_TreasureMap_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_TreasureMap_LiquidGold_L.webp" } },
-            { name: "Lil' Squibbly", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_SquibblySprite_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_SquibblySprite_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_SquibblySprite_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Squibbly_LiquidGold_ui_v1_1_Alpha_L.webp" } },
-            { name: "Squiplash", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_PirateCalamari_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_PirateCalamari_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_PirateCalamari_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_PirateCalamari_LiquidGold_L.webp" } },
-            { name: "Lil' Flacko", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_PlaymakerBrewery_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_PlaymakerBrewery_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_PlaymakerBrewery_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_PlaymakerBrewery_LiquidGold_L.webp" } },
-            { name: "Lil' Uzi Vert Jr.", rarity: "Legendary", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_RookGecko_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_RookGecko_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_RookGecko_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_RookGecko_LiquidGold_L.webp" } },
-			{ name: "Sir Oscar the Second", rarity: "Legendary", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_WhiteTiger_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_WhiteTiger_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_WhiteTiger_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_WhiteTiger_LiquidGold_L.webp" } },
-            { name: "Plundarrgh", rarity: "Mythic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_CoinPile_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_CoinPile_Jeweled_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_CoinPile_Cursed_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_CoinPile_LiquidGold_L.webp" } },
-            { name: "Mini Miku", rarity: "Mythic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_LushlyZest_ui_v2_1_Alpha_L.webp", fortune: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_LushlyZest_Jeweled_ui_v1_1_Alpha_L.webp", cursed: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_LushlyZest_Cursed_ui_v1_1_Alpha_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_LushlyZest_LiquidGold_ui_v1_1_Alpha_L.webp" } },
-            { name: "Transponder Snail", rarity: "Legendary", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_FeedJet_L.webp" } },
-            { name: "Sweet Dreams", rarity: "Mythic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_StarLight_L.webp" } },			
-            { name: "Zee", rarity: "Mythic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_ZeroPointPiece_ui_v3_1_Alpha_L.webp" } }
+            { name: "Nox", rarity: "Legendary", specialLabel: "Out of Time", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Nox_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Nox_Infinite_L.webp", special: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Nox_Special_L.webp" } },
+            { name: "Specks", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Owl_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Owl_Infinite_L.webp" } },
+            { name: "Stitchup", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Dr_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Dr_Infinite_L.webp" } },
+            { name: "Fixem", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Motorhead_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Motorhead_Infinite_L.webp" } },
+            { name: "Burdie", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Burdee_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Burdee_Infinite_L.webp" } },
+            { name: "Durrry", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Durr_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Durr_Infinite_L.webp" } },
+            { name: "Maddival", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Knight_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Knight_Infinite_L.webp" } },
+            { name: "Cammo", rarity: "Legendary", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Commando_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Commando_Infinite_L.webp" } },
+            { name: "Dirk", rarity: "Legendary", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Assassin_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Assassin_Infinite_L.webp" } },
+            { name: "Fin", rarity: "Mythic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Infinity_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Infinity_Infinite_L.webp" } }
         ];
 
-        const finishes = ["Default", "Fortune", "Cursed", "Gold"];
+        const finishes = ["Default", "Infinite", "Special"];
         const tableBody = document.getElementById('checklist-table-body');
         const completedBody = document.getElementById('completed-table-body');
         
@@ -426,7 +450,7 @@
             
             const uRow = document.createElement('tr');
             uRow.id = `unmastered-row-${index}`;
-            uRow.className = 'main-sprite-row';
+            uRow.className = `main-sprite-row rarity-row-${sprite.rarity}`;
             uRow.setAttribute('data-index', index); 
             uRow.setAttribute('data-name', sprite.name.toLowerCase()); 
             
@@ -443,7 +467,7 @@
             
             const mRow = document.createElement('tr');
             mRow.id = `mastered-row-${index}`;
-            mRow.className = 'main-sprite-row';
+            mRow.className = `main-sprite-row rarity-row-${sprite.rarity}`;
             mRow.setAttribute('data-index', index); 
             mRow.setAttribute('data-name', sprite.name.toLowerCase()); 
             mRow.style.display = 'none'; 
@@ -455,7 +479,7 @@
             
             finishes.forEach((finish) => {
                 const finishClass = finish.toLowerCase(); 
-                let finishDisplayName = finish;
+                let finishDisplayName = (finish === "Special" && sprite.specialLabel) ? sprite.specialLabel : finish;
 
                 const uniqueId = `${safeSpriteId}-${finish}`;
                 
@@ -503,14 +527,14 @@
             const uSpacer = document.createElement('tr');
             uSpacer.id = `u-spacer-row-${index}`;
             uSpacer.className = 'card-spacer';
-            uSpacer.innerHTML = `<td colspan="5"></td>`;
+            uSpacer.innerHTML = `<td colspan="4"></td>`;
             tableBody.appendChild(uSpacer);
 
             completedBody.appendChild(mRow);
             const mSpacer = document.createElement('tr');
             mSpacer.id = `m-spacer-row-${index}`;
             mSpacer.className = 'card-spacer';
-            mSpacer.innerHTML = `<td colspan="5"></td>`;
+            mSpacer.innerHTML = `<td colspan="4"></td>`;
             completedBody.appendChild(mSpacer);
         });
 
