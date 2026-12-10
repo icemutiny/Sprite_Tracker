@@ -10,7 +10,7 @@
             font-family: -apple-system, BlinkMacSystemFont, "Gemunu Libre Medium", Roboto, Helvetica, Arial, sans-serif; font-size: 1.25em;
             background-color: #f4f4f9;
             color: #333;
-            max-width: 1200px; 
+            max-width: 1450px; 
             margin: 40px auto;
             padding: 20px;
             background: white;
@@ -63,16 +63,22 @@
         thead tr {
             box-shadow: none !important;
         }
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 500;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+        }
         th, td {
             border: 1px solid #ddd;
-            padding: 10px;
+            padding: 8px 6px;
             text-align: center;
         }
         th {
             background-color: #0056b3;
             color: white;
             font-weight: bold;
-            font-size: 0.95em;
+            font-size: 0.90em;
             text-shadow: 
                 -1px -1px 2px rgba(0,0,0,0.5), 
                 1px -1px 2px rgba(0,0,0,0.5), 
@@ -102,16 +108,40 @@
             border: 1px solid #a89442;
         }
 
-        /* Infinite Header & Cell Backgrounds */
-        th.th-infinite, td.col-infinite:not(.na-cell):not(.empty-cell) { 
-            background: linear-gradient(rgb(74, 127, 158) 0px, rgb(140, 74, 125) 50%, transparent 100%), #111;
-            border: 1px solid rgb(140, 74, 125);
-        }
-
         /* Special Header & Cell Backgrounds */
         th.th-special, td.col-special:not(.na-cell):not(.empty-cell) { 
             background: linear-gradient(rgb(58, 42, 158) 0px, rgb(91, 47, 143) 45%, transparent 100%), #111;
             border: 1px solid rgb(91, 47, 143);
+        }
+
+        /* Image-Based Variant Headers & Cell Backgrounds */
+        th.th-infinite, td.col-infinite:not(.na-cell):not(.empty-cell) { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/i.webp');
+            background-size: cover; background-position: center; border: 1px solid #4a7f9e;
+        }
+        th.th-gold, td.col-gold:not(.na-cell):not(.empty-cell) { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/gold.webp');
+            background-size: cover; background-position: center; border: 1px solid #b87c00;
+        }
+        th.th-quack, td.col-quack:not(.na-cell):not(.empty-cell) { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/quack.webp');
+            background-size: cover; background-position: center; border: 1px solid #b37d00;
+        }
+        th.th-gummy, td.col-gummy:not(.na-cell):not(.empty-cell) { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/candy.webp');
+            background-size: cover; background-position: center; border: 1px solid #992667;
+        }
+        th.th-galaxy, td.col-galaxy:not(.na-cell):not(.empty-cell) { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/galaxy.webp');
+            background-size: cover; background-position: center; border: 1px solid #2b1d5e;
+        }
+        th.th-gem, td.col-gem:not(.na-cell):not(.empty-cell) { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/gem.webp');
+            background-size: cover; background-position: center; border: 1px solid #167a6e;
+        }
+        th.th-holofoil, td.col-holofoil:not(.na-cell):not(.empty-cell) { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/holofoil.webp');
+            background-size: cover; background-position: center; border: 1px solid #4c6c8a;
         }
 
         .section-header-row th { margin-top: 20px; }
@@ -129,6 +159,13 @@
             box-shadow: none !important;
             padding: 0 !important;
         }
+        .header-sub-spacer td {
+            height: 6px;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
         tr.main-sprite-row td:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px !important; }
         tr.main-sprite-row td:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px !important; }
         tr.main-sprite-row td {
@@ -141,7 +178,7 @@
             font-weight: bold; 
             background-color: transparent; 
             color: #111; 
-            width: 34%; 
+            width: 19%; 
             position: relative; 
             overflow: visible;
         }
@@ -149,13 +186,13 @@
             z-index: 999;
         }
         .sprite-name-wrapper { display: flex; align-items: center; white-space: nowrap; position: relative; z-index: 10; }
-        .sprite-name-text { font-family: 'Gemunu Libre Medium', sans-serif; letter-spacing: 1px; font-size: 1.25em; }
-        .rarity-badge { display: inline-block; width: 75px; padding: 3px 0; border-radius: 4px; margin-right: 12px; flex-shrink: 0; text-align: center; font-size: 0.7em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid rgba(0,0,0,0.3); box-shadow: inset 0 0 4px rgba(255,255,255,0.3); color: white; text-shadow: 0 2px 3px rgba(0,0,0,0.8); }
+        .sprite-name-text { font-family: 'Gemunu Libre Medium', sans-serif; letter-spacing: 1px; font-size: 1.2em; }
+        .rarity-badge { display: inline-block; width: 70px; padding: 3px 0; border-radius: 4px; margin-right: 10px; flex-shrink: 0; text-align: center; font-size: 0.65em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid rgba(0,0,0,0.3); box-shadow: inset 0 0 4px rgba(255,255,255,0.3); color: white; text-shadow: 0 2px 3px rgba(0,0,0,0.8); }
         .rarity-Common { background-color: #8c8c8c; } .rarity-Rare { background-color: #32e6ff; } .rarity-Epic { background-color: #9b62ff; } .rarity-Legendary { background-color: #ffa12b; } .rarity-Mythic { background-color: #ffe16d; } .rarity-Iconic { background-color: #ffe16d; } 
 
         .sprite-photo { 
-            width: 40px; 
-            height: 40px; 
+            width: 38px; 
+            height: 38px; 
             border-radius: 4px; 
             margin-right: 8px; 
             object-fit: contain; 
@@ -174,7 +211,7 @@
 
         .variant-hover-container { 
             position: absolute; bottom: 110%; left: 50%; width: 260px; height: 260px; border-radius: 12px; 
-            z-index: 100; opacity: 0; visibility: hidden; pointer-events: none; 
+            z-index: 600; opacity: 0; visibility: hidden; pointer-events: none; 
             transform: translateX(-50%) translateY(10px); transition: all 0.2s ease; 
             display: flex; justify-content: center; align-items: center; 
             padding: 10px;
@@ -203,11 +240,36 @@
         tr.rarity-row-Mythic .variant-hover-container.col-default .variant-hover-inner { 
             background: linear-gradient(180deg, #a89442 0, transparent 100%), #111; 
         }
-        .variant-hover-container.col-infinite .variant-hover-inner { 
-            background: linear-gradient(rgb(74, 127, 158) 0px, rgb(140, 74, 125) 50%, transparent 100%), #111; 
-        }
         .variant-hover-container.col-special .variant-hover-inner { 
             background: linear-gradient(rgb(58, 42, 158) 0px, rgb(91, 47, 143) 45%, transparent 100%), #111; 
+        }
+        .variant-hover-container.col-infinite .variant-hover-inner { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/i.webp'); 
+            background-size: cover; background-position: center;
+        }
+        .variant-hover-container.col-gold .variant-hover-inner { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/gold.webp'); 
+            background-size: cover; background-position: center;
+        }
+        .variant-hover-container.col-quack .variant-hover-inner { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/quack.webp'); 
+            background-size: cover; background-position: center;
+        }
+        .variant-hover-container.col-gummy .variant-hover-inner { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/candy.webp'); 
+            background-size: cover; background-position: center;
+        }
+        .variant-hover-container.col-galaxy .variant-hover-inner { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/galaxy.webp'); 
+            background-size: cover; background-position: center;
+        }
+        .variant-hover-container.col-gem .variant-hover-inner { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/gem.webp'); 
+            background-size: cover; background-position: center;
+        }
+        .variant-hover-container.col-holofoil .variant-hover-inner { 
+            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/holofoil.webp'); 
+            background-size: cover; background-position: center;
         }
 
         .variant-hover-photo { position: relative; z-index: 5; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 15px rgba(255, 255, 255, 1.5)); }
@@ -215,7 +277,7 @@
         .image-modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); justify-content: center; align-items: center; }
         .image-modal img { max-width: 90%; max-height: 90%; border-radius: 8px; box-shadow: 0 5px 25px rgba(0,0,0,0.9); background: black; padding: 10px; }
 
-        .checkbox-cell { transition: background 0.2s ease, box-shadow 0.2s ease; width: 22%; position: relative; }
+        .checkbox-cell { transition: background 0.2s ease, box-shadow 0.2s ease; width: 9%; position: relative; }
         .checkbox-cell:hover { z-index: 999; }
         
         .checkbox-container { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; position: relative; z-index: 3;}
@@ -226,18 +288,19 @@
             justify-content: center; 
             width: 100%; 
             background-color: rgba(0,0,0,0.6); 
-            padding: 2px 6px; 
+            padding: 2px 4px; 
             border-radius: 4px; 
             position: relative; 
             z-index: 10;
+            box-sizing: border-box;
         }
         
-        input[type="checkbox"] { margin-right: 6px; width: 18px; height: 18px; cursor: pointer; }
+        input[type="checkbox"] { margin-right: 4px; width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
         
         label { 
             cursor: pointer; 
             user-select: none; 
-            font-size: 0.90em; 
+            font-size: 0.80em; 
             font-weight: 700; 
             color: #ffffff; 
             text-shadow: 
@@ -275,17 +338,20 @@
                 0 0 8px rgba(255,255,255,0.6);
         }
 
+        /* Make missing or moved holding cells completely invisible while keeping column alignment */
         .na-cell, .empty-cell {
-            background: #ffffff !important;
-            box-shadow: 0 8px 10px -3px rgba(0, 0, 0, 0.3) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            pointer-events: none;
         }
 
         td.sprite-name-cell.row-complete { background-color: #fff3cd !important; color: #856404; }
         
         /* Mastery Crown Image Styling */
         .mastery-crown {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             object-fit: contain;
             cursor: pointer;
             margin-top: 6px;
@@ -403,16 +469,35 @@
                 <th class="th-default filter-header" onclick="toggleFilter('default')" title="Click to filter unchecked">Default</th>
                 <th class="th-infinite filter-header" onclick="toggleFilter('infinite')" title="Click to filter unchecked">Infinite</th>
                 <th class="th-special filter-header" onclick="toggleFilter('special')" title="Click to filter unchecked">Special</th>
+                <th class="th-gold filter-header" onclick="toggleFilter('gold')" title="Click to filter unchecked">Gold</th>
+                <th class="th-quack filter-header" onclick="toggleFilter('quack')" title="Click to filter unchecked">Quack</th>
+                <th class="th-gummy filter-header" onclick="toggleFilter('gummy')" title="Click to filter unchecked">Gummy</th>
+                <th class="th-galaxy filter-header" onclick="toggleFilter('galaxy')" title="Click to filter unchecked">Galaxy</th>
+                <th class="th-gem filter-header" onclick="toggleFilter('gem')" title="Click to filter unchecked">Gem</th>
+                <th class="th-holofoil filter-header" onclick="toggleFilter('holofoil')" title="Click to filter unchecked">Holofoil</th>
             </tr>
-            <tr class="card-spacer"><td colspan="4"></td></tr>
+            <tr class="card-spacer"><td colspan="10"></td></tr>
         </thead>
         <tbody id="checklist-table-body"></tbody>
         <tbody id="completed-header" style="display: none;">
-            <tr class="card-spacer"><td colspan="4"></td></tr>
+            <tr class="card-spacer"><td colspan="10"></td></tr>
             <tr class="section-header-row completed-header-bg">
-                <th colspan="4">Mastered Sprites</th>
+                <th colspan="10">Mastered Sprites</th>
             </tr>
-            <tr class="card-spacer"><td colspan="4"></td></tr>
+            <tr class="header-sub-spacer"><td colspan="10"></td></tr>
+            <tr>
+                <th>Sprite Name</th>
+                <th class="th-default filter-header" onclick="toggleFilter('default')" title="Click to filter unchecked">Default</th>
+                <th class="th-infinite filter-header" onclick="toggleFilter('infinite')" title="Click to filter unchecked">Infinite</th>
+                <th class="th-special filter-header" onclick="toggleFilter('special')" title="Click to filter unchecked">Special</th>
+                <th class="th-gold filter-header" onclick="toggleFilter('gold')" title="Click to filter unchecked">Gold</th>
+                <th class="th-quack filter-header" onclick="toggleFilter('quack')" title="Click to filter unchecked">Quack</th>
+                <th class="th-gummy filter-header" onclick="toggleFilter('gummy')" title="Click to filter unchecked">Gummy</th>
+                <th class="th-galaxy filter-header" onclick="toggleFilter('galaxy')" title="Click to filter unchecked">Galaxy</th>
+                <th class="th-gem filter-header" onclick="toggleFilter('gem')" title="Click to filter unchecked">Gem</th>
+                <th class="th-holofoil filter-header" onclick="toggleFilter('holofoil')" title="Click to filter unchecked">Holofoil</th>
+            </tr>
+            <tr class="card-spacer"><td colspan="10"></td></tr>
         </tbody>
         <tbody id="completed-table-body"></tbody>
     </table>
@@ -425,6 +510,9 @@
 
     <script>
         const sprites = [
+            { name: "Water", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Unvault_Ch7S3_ui_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Gold_ui_L.webp", quack: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Quack_ui_L.webp", gummy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Candy_ui_L.webp", galaxy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Galaxy_ui_L.webp", gem: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Gem_ui_L.webp", holofoil: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Holofoil_ui_L.webp" } },
+			{ name: "Ghost", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Unvault_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Gold_L.webp", gummy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Candy_L.webp", galaxy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Galaxy_L.webp", holofoil: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Holo_L.webp" } },
+			{ name: "Peeky Peely", rarity: "Legendary", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_ui_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Gold_ui_L.webp", gummy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Candy_ui_L.webp", galaxy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Galaxy_ui_L.webp", holofoil: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Holofoil_ui_L.webp" } },
             { name: "Nox", rarity: "Legendary", specialLabel: "Out of Time", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Nox_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Nox_Infinite_L.webp", special: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Nox_Special_L.webp" } },
             { name: "Specks", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Owl_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Owl_Infinite_L.webp" } },
             { name: "Stitchup", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Dr_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Dr_Infinite_L.webp" } },
@@ -437,7 +525,7 @@
             { name: "Fin", rarity: "Mythic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Infinity_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Infinity_Infinite_L.webp" } }
         ];
 
-        const finishes = ["Default", "Infinite", "Special"];
+        const finishes = ["Default", "Infinite", "Special", "Gold", "Quack", "Gummy", "Galaxy", "Gem", "Holofoil"];
         const tableBody = document.getElementById('checklist-table-body');
         const completedBody = document.getElementById('completed-table-body');
         
@@ -527,14 +615,14 @@
             const uSpacer = document.createElement('tr');
             uSpacer.id = `u-spacer-row-${index}`;
             uSpacer.className = 'card-spacer';
-            uSpacer.innerHTML = `<td colspan="4"></td>`;
+            uSpacer.innerHTML = `<td colspan="10"></td>`;
             tableBody.appendChild(uSpacer);
 
             completedBody.appendChild(mRow);
             const mSpacer = document.createElement('tr');
             mSpacer.id = `m-spacer-row-${index}`;
             mSpacer.className = 'card-spacer';
-            mSpacer.innerHTML = `<td colspan="4"></td>`;
+            mSpacer.innerHTML = `<td colspan="10"></td>`;
             completedBody.appendChild(mSpacer);
         });
 
@@ -558,7 +646,7 @@
             } else {
                 activeFilterColumn = columnName;
                 document.querySelectorAll('.filter-header').forEach(th => th.classList.remove('filter-active'));
-                document.querySelector('.th-' + columnName).classList.add('filter-active');
+                document.querySelectorAll('.th-' + columnName).forEach(th => th.classList.add('filter-active'));
             }
             applyFilter();
         }
