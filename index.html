@@ -25,15 +25,67 @@
         .chaptertitle {
             text-align: center;
             color: #666;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
             font-size: 1.3em;
         }
         .subtitle {
             text-align: center;
             color: #666;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             font-size: 0.85em;
         }
+
+        /* Profile Management Bar */
+        .profile-panel {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 0 auto 20px auto;
+            max-width: 850px;
+        }
+        .profile-panel select,
+        .profile-panel input {
+            padding: 7px 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-family: inherit;
+        }
+        .profile-panel input[type="password"] {
+            width: 110px;
+            letter-spacing: 2px;
+        }
+        .profile-btn {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: background-color 0.2s ease;
+        }
+        .profile-btn:hover { background-color: #004494; }
+        .profile-btn.secondary { background-color: #6c757d; }
+        .profile-btn.secondary:hover { background-color: #5a6268; }
+        .profile-status {
+            width: 100%;
+            text-align: center;
+            font-size: 0.8em;
+            margin-top: 4px;
+            min-height: 1.2em;
+        }
+        .status-error { color: #dc3545; font-weight: bold; }
+        .status-success { color: #28a745; font-weight: bold; }
+        .status-info { color: #555; }
+
         .top-controls {
             display: flex;
             justify-content: center;
@@ -338,7 +390,6 @@
                 0 0 8px rgba(255,255,255,0.6);
         }
 
-        /* Make missing or moved holding cells completely invisible while keeping column alignment */
         .na-cell, .empty-cell {
             background: transparent !important;
             border: none !important;
@@ -456,7 +507,22 @@
 <body>
     <h1>Fortnite Sprites Checklist</h1>
     <div class="chaptertitle">Chapter 8: Season 1</div>
-    <div class="subtitle">Progress auto-saves locally to your browser</div>
+    <div id="sync-subtitle" class="subtitle">Select or create a profile to save progress to the cloud</div>
+
+    <!-- Profile Selector & Auth Controls -->
+    <div class="profile-panel">
+        <select id="profile-select" onchange="onProfileSelectChange()">
+            <option value="">-- Select Profile --</option>
+            <option value="__NEW__">+ Add New Profile</option>
+        </select>
+
+        <input type="text" id="new-profile-name" placeholder="Profile Name" style="display: none;" maxlength="30">
+        <input type="password" id="profile-pin" inputmode="numeric" pattern="[0-9]*" placeholder="PIN (4+ digits)" style="display: none;">
+        <button id="profile-action-btn" class="profile-btn" onclick="handleProfileAction()" style="display: none;">Load Profile</button>
+        <button id="profile-logout-btn" class="profile-btn secondary" onclick="unloadProfile()" style="display: none;">Switch / Lock</button>
+
+        <div id="profile-status" class="profile-status status-info"></div>
+    </div>
 
     <div class="top-controls">
         <button id="sort-toggle-btn" class="sort-btn" onclick="toggleSort()">🔤 Sort: Alphabetical</button>
@@ -508,11 +574,27 @@
         <img id="modalImage" src="" alt="Enlarged Sprite Photo">
     </div>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, get, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBnPHOhiihGia5QQ21mvTlic0qts_Ava5A",
+            authDomain: "sprite-tracker-97342.firebaseapp.com",
+            databaseURL: "https://sprite-tracker-97342-default-rtdb.firebaseio.com",
+            projectId: "sprite-tracker-97342",
+            storageBucket: "sprite-tracker-97342.firebasestorage.app",
+            messagingSenderId: "712908222316",
+            appId: "1:712908222316:web:efe9acced0fc414c33cd49"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
         const sprites = [
             { name: "Water", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Unvault_Ch7S3_ui_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Gold_ui_L.webp", quack: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Quack_ui_L.webp", gummy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Candy_ui_L.webp", galaxy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Galaxy_ui_L.webp", gem: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Gem_ui_L.webp", holofoil: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Holofoil_ui_L.webp" } },
-			{ name: "Ghost", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Unvault_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Gold_L.webp", gummy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Candy_L.webp", galaxy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Galaxy_L.webp", holofoil: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Holo_L.webp" } },
-			{ name: "Peeky Peely", rarity: "Legendary", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_ui_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Gold_ui_L.webp", gummy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Candy_ui_L.webp", galaxy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Galaxy_ui_L.webp", holofoil: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Holofoil_ui_L.webp" } },
+            { name: "Ghost", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Unvault_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Gold_L.webp", gummy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Candy_L.webp", galaxy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Galaxy_L.webp", holofoil: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Holo_L.webp" } },
+            { name: "Peeky Peely", rarity: "Legendary", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_ui_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Gold_ui_L.webp", gummy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Candy_ui_L.webp", galaxy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Galaxy_ui_L.webp", holofoil: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Holofoil_ui_L.webp" } },
             { name: "Nox", rarity: "Legendary", specialLabel: "Out of Time", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Nox_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Nox_Infinite_L.webp", special: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Nox_Special_L.webp" } },
             { name: "Specks", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Owl_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Owl_Infinite_L.webp" } },
             { name: "Stitchup", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Dr_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Dr_Infinite_L.webp" } },
@@ -530,8 +612,12 @@
         const completedBody = document.getElementById('completed-table-body');
         
         let currentSort = localStorage.getItem('spriteSortPreference') || 'default';
-        let activeFilterColumn = null; 
+        let activeFilterColumn = null;
+        let activeProfileKey = null;
+        let activeProfileDisplayName = null;
+        let cachedProfileNames = {}; // { normalizedKey: displayName }
 
+        // Build Table Rows
         sprites.forEach((sprite, index) => {
             const safeSpriteId = sprite.name.replace(/[^a-zA-Z0-9]/g, '');
             const defaultImage = (sprite.images && sprite.images.default) || '';
@@ -568,7 +654,6 @@
             finishes.forEach((finish) => {
                 const finishClass = finish.toLowerCase(); 
                 let finishDisplayName = (finish === "Special" && sprite.specialLabel) ? sprite.specialLabel : finish;
-
                 const uniqueId = `${safeSpriteId}-${finish}`;
                 
                 const uCell = document.createElement('td');
@@ -626,6 +711,294 @@
             completedBody.appendChild(mSpacer);
         });
 
+        // --- Helper & Firebase Sync Functions ---
+
+        function normalizeProfileKey(name) {
+            // Firebase RTDB keys cannot contain . # $ [ ] /
+            return name.trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
+        }
+
+        function setStatus(message, type = 'info') {
+            const statusEl = document.getElementById('profile-status');
+            statusEl.textContent = message;
+            statusEl.className = `profile-status status-${type}`;
+        }
+
+        function getCurrentStateSnapshot() {
+            const checkboxes = {};
+            const crowns = {};
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                if (cb.checked) checkboxes[cb.id] = true;
+            });
+            document.querySelectorAll('.mastery-crown').forEach(cr => {
+                if (cr.classList.contains('active')) crowns[cr.id] = true;
+            });
+            return {
+                checkboxes,
+                crowns,
+                sortPreference: currentSort
+            };
+        }
+
+        function applyStateToUI(stateData) {
+            const checkboxesData = (stateData && stateData.checkboxes) || {};
+            const crownsData = (stateData && stateData.crowns) || {};
+            currentSort = (stateData && stateData.sortPreference) || 'default';
+            updateSortBtnUI();
+
+            document.querySelectorAll('.mastery-crown').forEach(crown => {
+                if (crownsData[crown.id]) {
+                    crown.classList.add('active');
+                } else {
+                    crown.classList.remove('active');
+                }
+            });
+
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = !!checkboxesData[checkbox.id];
+                updateCellPosition(checkbox.id);
+            });
+
+            sprites.forEach((_, rowIndex) => {
+                updateRowVisibility(rowIndex);
+                checkRowMasteryStyle(rowIndex);
+            });
+
+            sortSection(tableBody);
+            sortSection(completedBody);
+            applyFilter();
+        }
+
+        async function syncStateToFirebase() {
+            if (!activeProfileKey) return;
+            try {
+                const state = getCurrentStateSnapshot();
+                await set(ref(db, `profiles/${activeProfileKey}/data`), state);
+            } catch (err) {
+                console.error("Error saving to Firebase:", err);
+                setStatus("Warning: Failed to sync changes to cloud.", "error");
+            }
+        }
+
+        // Listen for profileNames list in real time
+        function initProfileListListener() {
+            const namesRef = ref(db, 'profileNames');
+            onValue(namesRef, (snapshot) => {
+                const data = snapshot.val() || {};
+                cachedProfileNames = data;
+
+                const select = document.getElementById('profile-select');
+                const previousSelection = select.value;
+
+                // Clear existing dynamic options
+                select.innerHTML = `
+                    <option value="">-- Select Profile --</option>
+                    <option value="__NEW__">+ Add New Profile</option>
+                `;
+
+                const sortedEntries = Object.entries(data).sort((a, b) =>
+                    String(a[1]).localeCompare(String(b[1]), undefined, { sensitivity: 'base' })
+                );
+
+                sortedEntries.forEach(([key, displayName]) => {
+                    const opt = document.createElement('option');
+                    opt.value = key;
+                    opt.textContent = displayName;
+                    select.appendChild(opt);
+                });
+
+                if (activeProfileKey && data[activeProfileKey]) {
+                    select.value = activeProfileKey;
+                } else if (previousSelection === '__NEW__') {
+                    select.value = '__NEW__';
+                }
+            }, (error) => {
+                console.error("Failed to fetch profile names:", error);
+                setStatus("Error connecting to Firebase database.", "error");
+            });
+        }
+
+        function onProfileSelectChange() {
+            const select = document.getElementById('profile-select');
+            const val = select.value;
+            const nameInput = document.getElementById('new-profile-name');
+            const pinInput = document.getElementById('profile-pin');
+            const actionBtn = document.getElementById('profile-action-btn');
+            const logoutBtn = document.getElementById('profile-logout-btn');
+
+            pinInput.value = '';
+            setStatus('');
+
+            if (val === '') {
+                nameInput.style.display = 'none';
+                pinInput.style.display = 'none';
+                actionBtn.style.display = 'none';
+                logoutBtn.style.display = 'none';
+                if (activeProfileKey) {
+                    unloadProfile(false);
+                }
+            } else if (val === '__NEW__') {
+                nameInput.style.display = 'inline-block';
+                nameInput.value = '';
+                pinInput.style.display = 'inline-block';
+                actionBtn.style.display = 'inline-block';
+                actionBtn.textContent = 'Create Profile';
+                logoutBtn.style.display = 'none';
+                nameInput.focus();
+            } else {
+                nameInput.style.display = 'none';
+                if (val === activeProfileKey) {
+                    // Already loaded
+                    pinInput.style.display = 'none';
+                    actionBtn.style.display = 'none';
+                    logoutBtn.style.display = 'inline-block';
+                } else {
+                    pinInput.style.display = 'inline-block';
+                    actionBtn.style.display = 'inline-block';
+                    actionBtn.textContent = 'Load Profile';
+                    logoutBtn.style.display = 'none';
+                    pinInput.focus();
+                }
+            }
+        }
+
+        async function handleProfileAction() {
+            const select = document.getElementById('profile-select');
+            const val = select.value;
+            const pinInput = document.getElementById('profile-pin');
+            const pin = pinInput.value.trim();
+
+            if (!/^\d{4,}$/.test(pin)) {
+                setStatus("PIN must be at least 4 numeric digits.", "error");
+                return;
+            }
+
+            if (val === '__NEW__') {
+                const rawName = document.getElementById('new-profile-name').value.trim();
+                if (!rawName) {
+                    setStatus("Please enter a profile name.", "error");
+                    return;
+                }
+
+                const normalizedKey = normalizeProfileKey(rawName);
+                if (!normalizedKey) {
+                    setStatus("Invalid profile name.", "error");
+                    return;
+                }
+
+                // Case-insensitive duplicate check
+                const isDuplicate = Object.keys(cachedProfileNames).some(
+                    existingKey => existingKey.toLowerCase() === normalizedKey
+                ) || Object.values(cachedProfileNames).some(
+                    existingDisplay => String(existingDisplay).trim().toLowerCase() === rawName.toLowerCase()
+                );
+
+                if (isDuplicate) {
+                    setStatus(`A profile named "${rawName}" already exists (case-insensitive).`, "error");
+                    return;
+                }
+
+                setStatus("Creating profile...", "info");
+                try {
+                    // Double check server-side before creating
+                    const existingSnap = await get(ref(db, `profileNames/${normalizedKey}`));
+                    if (existingSnap.exists()) {
+                        setStatus(`A profile named "${rawName}" already exists.`, "error");
+                        return;
+                    }
+
+                    // Capture whatever progress is currently on the page (from initial localStorage load)
+                    const currentProgress = getCurrentStateSnapshot();
+
+                    await set(ref(db, `profileNames/${normalizedKey}`), rawName);
+                    await set(ref(db, `profiles/${normalizedKey}`), {
+                        displayName: rawName,
+                        pin: pin,
+                        data: currentProgress
+                    });
+
+                    // Clear local browser cache so future empty loads start unmodified
+                    localStorage.clear();
+
+                    activeProfileKey = normalizedKey;
+                    activeProfileDisplayName = rawName;
+                    select.value = normalizedKey;
+
+                    document.getElementById('new-profile-name').style.display = 'none';
+                    pinInput.style.display = 'none';
+                    pinInput.value = '';
+                    document.getElementById('profile-action-btn').style.display = 'none';
+                    document.getElementById('profile-logout-btn').style.display = 'inline-block';
+                    document.getElementById('sync-subtitle').textContent = `Cloud Sync Active — Profile: ${rawName}`;
+                    setStatus(`Profile "${rawName}" created and progress saved!`, "success");
+                } catch (err) {
+                    console.error("Create profile failed:", err);
+                    setStatus("Error creating profile in database.", "error");
+                }
+
+            } else if (val) {
+                setStatus("Verifying PIN...", "info");
+                try {
+                    const profileSnap = await get(ref(db, `profiles/${val}`));
+                    if (!profileSnap.exists()) {
+                        setStatus("Profile not found in database.", "error");
+                        return;
+                    }
+
+                    const profileRecord = profileSnap.val();
+                    if (String(profileRecord.pin) !== pin) {
+                        setStatus("Incorrect PIN. Please try again.", "error");
+                        pinInput.value = '';
+                        pinInput.focus();
+                        return;
+                    }
+
+                    activeProfileKey = val;
+                    activeProfileDisplayName = profileRecord.displayName || cachedProfileNames[val] || val;
+
+                    applyStateToUI(profileRecord.data || {});
+
+                    pinInput.style.display = 'none';
+                    pinInput.value = '';
+                    document.getElementById('profile-action-btn').style.display = 'none';
+                    document.getElementById('profile-logout-btn').style.display = 'inline-block';
+                    document.getElementById('sync-subtitle').textContent = `Cloud Sync Active — Profile: ${activeProfileDisplayName}`;
+                    setStatus(`Loaded profile "${activeProfileDisplayName}".`, "success");
+                } catch (err) {
+                    console.error("Load profile failed:", err);
+                    setStatus("Error loading profile from database.", "error");
+                }
+            }
+        }
+
+        function unloadProfile(resetDropdown = true) {
+            activeProfileKey = null;
+            activeProfileDisplayName = null;
+            if (resetDropdown) {
+                document.getElementById('profile-select').value = '';
+            }
+            document.getElementById('new-profile-name').style.display = 'none';
+            document.getElementById('profile-pin').style.display = 'none';
+            document.getElementById('profile-pin').value = '';
+            document.getElementById('profile-action-btn').style.display = 'none';
+            document.getElementById('profile-logout-btn').style.display = 'none';
+            document.getElementById('sync-subtitle').textContent = "Select or create a profile to save progress to the cloud";
+            setStatus("Profile locked. Showing unmodified board.", "info");
+
+            // Reset board to clean empty state
+            applyStateToUI({});
+        }
+
+        // Allow pressing Enter in PIN or Name inputs to submit
+        document.getElementById('profile-pin').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleProfileAction();
+        });
+        document.getElementById('new-profile-name').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleProfileAction();
+        });
+
+        // --- UI & Checklist Logic ---
+
         function openModal(imageSrc) {
             if (!imageSrc) imageSrc = 'https://via.placeholder.com/400x400?text=Sprite';
             const modal = document.getElementById('imageModal');
@@ -635,8 +1008,7 @@
         }
 
         function closeModal() {
-            const modal = document.getElementById('imageModal');
-            modal.style.display = 'none';
+            document.getElementById('imageModal').style.display = 'none';
         }
 
         function toggleFilter(columnName) {
@@ -696,7 +1068,11 @@
 
         function toggleSort() {
             currentSort = currentSort === 'default' ? 'alphabetical' : 'default';
-            localStorage.setItem('spriteSortPreference', currentSort);
+            if (activeProfileKey) {
+                syncStateToFirebase();
+            } else {
+                localStorage.setItem('spriteSortPreference', currentSort);
+            }
             updateSortBtnUI();
             sortSection(tableBody);
             sortSection(completedBody);
@@ -709,13 +1085,17 @@
             const wasActive = crownElement.classList.contains('active');
             crownElement.classList.toggle('active');
             const isCrownActive = crownElement.classList.contains('active');
-            
-            localStorage.setItem(crownElement.id, isCrownActive);
 
             const checkbox = document.getElementById(uniqueId);
             if (checkbox && isCrownActive && !checkbox.checked) {
                 checkbox.checked = true;
-                localStorage.setItem(checkbox.id, true);
+            }
+
+            if (activeProfileKey) {
+                syncStateToFirebase();
+            } else {
+                localStorage.setItem(crownElement.id, isCrownActive);
+                if (checkbox) localStorage.setItem(checkbox.id, checkbox.checked);
             }
 
             if (isCrownActive && !wasActive && content) {
@@ -736,14 +1116,18 @@
         }
 
         function saveCheckboxProgress(checkbox) {
-            localStorage.setItem(checkbox.id, checkbox.checked);
-            
             if (!checkbox.checked) {
                 const crown = document.getElementById(`crown-${checkbox.id}`);
                 if (crown && crown.classList.contains('active')) {
                     crown.classList.remove('active');
-                    localStorage.setItem(crown.id, false);
+                    if (!activeProfileKey) localStorage.setItem(crown.id, false);
                 }
+            }
+
+            if (activeProfileKey) {
+                syncStateToFirebase();
+            } else {
+                localStorage.setItem(checkbox.id, checkbox.checked);
             }
 
             updateCellPosition(checkbox.id);
@@ -909,7 +1293,7 @@
             completedHeader.style.display = visibleCompletedRows ? '' : 'none';
         }
 
-        function loadProgress() {
+        function loadInitialLocalProgress() {
             updateSortBtnUI();
 
             const crowns = document.querySelectorAll('.mastery-crown');
@@ -940,9 +1324,6 @@
 
         function clearProgress() {
             const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-            const savedSort = localStorage.getItem('spriteSortPreference');
-            localStorage.clear();
-            if (savedSort) localStorage.setItem('spriteSortPreference', savedSort);
             
             checkboxes.forEach(cb => {
                 cb.checked = false;
@@ -963,9 +1344,32 @@
             });
             
             applyFilter();
+
+            if (activeProfileKey) {
+                syncStateToFirebase();
+                setStatus(`Cleared progress for "${activeProfileDisplayName}".`, "info");
+            } else {
+                const savedSort = localStorage.getItem('spriteSortPreference');
+                localStorage.clear();
+                if (savedSort) localStorage.setItem('spriteSortPreference', savedSort);
+            }
         }
 
-        window.onload = loadProgress;
+        // Expose functions to global scope for inline HTML event handlers
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.toggleFilter = toggleFilter;
+        window.toggleSort = toggleSort;
+        window.toggleCrown = toggleCrown;
+        window.saveCheckboxProgress = saveCheckboxProgress;
+        window.clearProgress = clearProgress;
+        window.onProfileSelectChange = onProfileSelectChange;
+        window.handleProfileAction = handleProfileAction;
+        window.unloadProfile = unloadProfile;
+
+        // Initialize on page load
+        loadInitialLocalProgress();
+        initProfileListListener();
     </script>
 </body>
 </html>
