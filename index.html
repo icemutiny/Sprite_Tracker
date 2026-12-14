@@ -429,43 +429,29 @@
         .mastering-anim::before { top: -20px; left: -20px; }
         .mastering-anim::after { bottom: -20px; right: -20px; animation-delay: 0.1s; }
 
-        .flying-clone {
+        .flying-row-clone {
             position: fixed !important;
             margin: 0 !important;
             z-index: 99999 !important;
             pointer-events: none !important;
-            transition: top 2s ease-in-out, 
-                        left 2s ease-in-out, 
-                        width 2s ease-in-out, 
-                        height 2s ease-in-out, 
-                        opacity 2s ease-in-out !important;
-        }
-        .flying-mastered {
-            background: linear-gradient(135deg, #28a745 0%, #218838 100%) !important;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.6), inset 0 0 10px rgba(0,0,0,0.3) !important;
-            border-radius: 4px; 
-        }
-        .flying-mastered label {
-            color: #ffffff !important;
-            text-shadow: -1px -1px 2px rgba(0,0,0,0.8), 1px -1px 2px rgba(0,0,0,0.8), -1px 1px 2px rgba(0,0,0,0.8), 1px 1px 2px rgba(0,0,0,0.8), 0 0 8px rgba(255,255,255,0.6) !important;
-        }
-        .flying-unmastered {
-            background: rgba(0, 0, 0, 0.4) !important; 
-            box-shadow: 0 15px 30px rgba(0,0,0,0.6) !important;
-            border-radius: 4px;
-        }
-        .flying-unmastered label {
-            color: #bfffbf !important;
-            text-shadow: -1px -1px 2px rgba(0,0,0,0.9), 1px -1px 2px rgba(0,0,0,0.9), -1px 1px 2px rgba(0,0,0,0.9), 1px 1px 2px rgba(0,0,0,0.9), 0 0 6px rgba(0,255,0,0.5) !important;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
+            border-radius: 8px;
+            transition: top 1.6s ease-in-out,
+                        left 1.6s ease-in-out,
+                        opacity 1.6s ease-in-out,
+                        transform 1.6s ease-in-out !important;
         }
 
         @keyframes flightPulse {
-            0% { transform: scale(1) rotate(0deg); opacity: 1; }
-            50% { transform: scale(1.1) rotate(3deg); opacity: 1; filter: brightness(1.2); }
-            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.02); opacity: 1; filter: brightness(1.12); }
+            100% { transform: scale(1); opacity: 1; }
         }
         .flight-pulse {
-            animation: flightPulse 2s ease-in-out forwards;
+            animation: flightPulse 1.6s ease-in-out forwards;
         }
 
         .loading-banner {
@@ -836,8 +822,7 @@
             });
 
             activeSprites.forEach((_, rowIndex) => {
-                updateRowVisibility(rowIndex);
-                checkRowMasteryStyle(rowIndex);
+                syncRowSection(rowIndex);
             });
 
             sortSection(tableBody);
@@ -1097,7 +1082,7 @@
             const uRows = Array.from(document.getElementById('checklist-table-body').querySelectorAll('tr.main-sprite-row'));
             const mRows = Array.from(document.getElementById('completed-table-body').querySelectorAll('tr.main-sprite-row'));
             
-            activeSprites.forEach((_, index) => updateRowVisibility(index));
+            activeSprites.forEach((_, index) => syncRowSection(index));
 
             if (activeFilterColumn) {
                 uRows.forEach(row => {
@@ -1148,9 +1133,33 @@
             sortSection(completedBody);
         }
 
+        function isSpriteFullyMastered(rowIndex) {
+            const sprite = activeSprites[rowIndex];
+            if (!sprite) return false;
+            const safeSpriteId = sprite.name.replace(/[^a-zA-Z0-9]/g, '');
+
+            let totalVariants = 0;
+            let masteredCount = 0;
+
+            activeVariants.forEach(v => {
+                if (sprite.images && sprite.images[v.key] !== undefined && sprite.images[v.key] !== '') {
+                    totalVariants++;
+                    const crown = document.getElementById(`crown-${safeSpriteId}-${v.label}`);
+                    if (crown && crown.classList.contains('active')) {
+                        masteredCount++;
+                    }
+                }
+            });
+
+            return totalVariants > 0 && masteredCount === totalVariants;
+        }
+
         function toggleCrown(uniqueId, crownElement) {
             const content = document.getElementById(`content-${uniqueId}`);
             if (content && content.dataset.animating === 'true') return;
+
+            const rowIndex = parseInt(content.getAttribute('data-row-index'));
+            const wasRowComplete = isSpriteFullyMastered(rowIndex);
 
             const wasActive = crownElement.classList.contains('active');
             crownElement.classList.toggle('active');
@@ -1168,24 +1177,37 @@
                 if (checkbox) localStorage.setItem(checkbox.id, checkbox.checked);
             }
 
+            const isRowCompleteNow = isSpriteFullyMastered(rowIndex);
+
+            // Apply green cell styling immediately in place
+            updateCellPosition(uniqueId);
+
             if (isCrownActive && !wasActive && content) {
                 content.dataset.animating = 'true';
                 content.classList.add('mastering-anim');
-                
+
                 setTimeout(() => {
                     content.classList.remove('mastering-anim');
-                    animateMoveToTarget(uniqueId, true);
-                }, 1500); 
-            } else if (!isCrownActive && wasActive && content) {
-                content.dataset.animating = 'true';
-                animateMoveToTarget(uniqueId, false);
+                    content.dataset.animating = 'false';
+
+                    if (!wasRowComplete && isRowCompleteNow) {
+                        animateRowTransition(rowIndex, true);
+                    } else {
+                        applyFilter();
+                    }
+                }, 1500);
+            } else if (wasRowComplete && !isRowCompleteNow) {
+                animateRowTransition(rowIndex, false);
             } else {
-                updateCellPosition(uniqueId);
                 applyFilter();
             }
         }
 
         function saveCheckboxProgress(checkbox) {
+            const content = document.getElementById(`content-${checkbox.id}`);
+            const rowIndex = content ? parseInt(content.getAttribute('data-row-index')) : -1;
+            const wasRowComplete = rowIndex >= 0 ? isSpriteFullyMastered(rowIndex) : false;
+
             if (!checkbox.checked) {
                 const crown = document.getElementById(`crown-${checkbox.id}`);
                 if (crown && crown.classList.contains('active')) {
@@ -1201,65 +1223,73 @@
             }
 
             updateCellPosition(checkbox.id);
-            applyFilter();
+
+            const isRowCompleteNow = rowIndex >= 0 ? isSpriteFullyMastered(rowIndex) : false;
+            if (wasRowComplete && !isRowCompleteNow) {
+                animateRowTransition(rowIndex, false);
+            } else {
+                applyFilter();
+            }
         }
 
-        function animateMoveToTarget(uniqueId, isMastering) {
-            const content = document.getElementById(`content-${uniqueId}`);
-            if (!content) return;
-
-            const firstRect = content.getBoundingClientRect();
-            const clone = content.cloneNode(true);
-            clone.id = `clone-${uniqueId}`;
-            
-            const cb = clone.querySelector('input');
-            if (cb) {
-                cb.id = `clone-cb-${uniqueId}`;
-                cb.checked = isMastering ? true : document.getElementById(uniqueId).checked;
-            }
-            
-            const cr = clone.querySelector('.mastery-crown');
-            if (cr) {
-                cr.id = `clone-cr-${uniqueId}`;
-                if (isMastering) cr.classList.add('active');
-                else cr.classList.remove('active');
+        function animateRowTransition(rowIndex, isMastering) {
+            const sourceRow = document.getElementById(isMastering ? `unmastered-row-${rowIndex}` : `mastered-row-${rowIndex}`);
+            const targetRow = document.getElementById(isMastering ? `mastered-row-${rowIndex}` : `unmastered-row-${rowIndex}`);
+            if (!sourceRow || !targetRow) {
+                applyFilter();
+                return;
             }
 
-            clone.classList.add('flying-clone');
-            clone.classList.add(isMastering ? 'flying-mastered' : 'flying-unmastered');
+            const firstRect = sourceRow.getBoundingClientRect();
+            if (firstRect.width === 0 || firstRect.height === 0) {
+                applyFilter();
+                return;
+            }
 
-            clone.style.top = `${firstRect.top}px`;
-            clone.style.left = `${firstRect.left}px`;
-            clone.style.width = `${firstRect.width}px`;
-            clone.style.height = `${firstRect.height}px`;
+            // Build floating clone of the entire row before moving its contents
+            const cloneTable = document.createElement('table');
+            cloneTable.className = 'flying-row-clone';
+            const colgroup = document.getElementById('table-colgroup');
+            if (colgroup) {
+                cloneTable.appendChild(colgroup.cloneNode(true));
+            }
+            const cloneTbody = document.createElement('tbody');
+            const clonedRow = sourceRow.cloneNode(true);
+            clonedRow.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+            if (isMastering) {
+                const nameCell = clonedRow.querySelector('.sprite-name-cell');
+                if (nameCell) nameCell.classList.add('row-complete');
+            }
+            cloneTbody.appendChild(clonedRow);
+            cloneTable.appendChild(cloneTbody);
 
-            document.body.appendChild(clone);
+            cloneTable.style.top = `${firstRect.top}px`;
+            cloneTable.style.left = `${firstRect.left}px`;
+            cloneTable.style.width = `${firstRect.width}px`;
+            document.body.appendChild(cloneTable);
 
-            updateCellPosition(uniqueId);
-            applyFilter(); 
-            
-            const lastRect = content.getBoundingClientRect();
-            content.style.opacity = '0';
+            // Perform the actual DOM move and filter update
+            applyFilter();
+
+            const lastRect = targetRow.getBoundingClientRect();
+            targetRow.style.opacity = '0';
 
             requestAnimationFrame(() => {
-                clone.offsetHeight; 
-                
+                cloneTable.offsetHeight;
+
                 if (lastRect.width === 0 || lastRect.height === 0) {
-                    clone.style.opacity = '0';
-                    clone.style.transform = 'scale(0.5)';
+                    cloneTable.style.opacity = '0';
+                    cloneTable.style.transform = 'scale(0.95)';
                 } else {
-                    clone.style.top = `${lastRect.top}px`;
-                    clone.style.left = `${lastRect.left}px`;
-                    clone.style.width = `${lastRect.width}px`;
-                    clone.style.height = `${lastRect.height}px`;
-                    clone.classList.add('flight-pulse');
+                    cloneTable.style.top = `${lastRect.top}px`;
+                    cloneTable.style.left = `${lastRect.left}px`;
+                    cloneTable.classList.add('flight-pulse');
                 }
 
                 setTimeout(() => {
-                    clone.remove();
-                    content.style.opacity = '1';
-                    content.dataset.animating = 'false';
-                }, 2000); 
+                    cloneTable.remove();
+                    targetRow.style.opacity = '1';
+                }, 1600);
             });
         }
 
@@ -1273,74 +1303,68 @@
             const isCrownActive = crown.classList.contains('active');
             const isChecked = checkbox.checked;
             
-            const rowIndex = content.getAttribute('data-row-index');
             const uCell = document.getElementById(`uCell-${uniqueId}`);
             const mCell = document.getElementById(`mCell-${uniqueId}`);
 
-            if (isCrownActive) {
-                mCell.appendChild(content);
-                mCell.classList.remove('empty-cell');
-                mCell.classList.add('mastered-cell');
-                
-                uCell.classList.add('empty-cell');
-                uCell.classList.remove('checked-cell'); 
-            } else {
-                uCell.appendChild(content);
-                uCell.classList.remove('empty-cell');
-                
-                mCell.classList.remove('mastered-cell');
-                mCell.classList.add('empty-cell');
-                
-                if (isChecked) {
-                    uCell.classList.add('checked-cell');
+            // Apply green mastered style or checked style to both unmastered and mastered cells
+            [uCell, mCell].forEach(cell => {
+                if (!cell) return;
+                if (isCrownActive) {
+                    cell.classList.add('mastered-cell');
+                    cell.classList.remove('checked-cell');
                 } else {
-                    uCell.classList.remove('checked-cell');
+                    cell.classList.remove('mastered-cell');
+                    if (isChecked) {
+                        cell.classList.add('checked-cell');
+                    } else {
+                        cell.classList.remove('checked-cell');
+                    }
                 }
-            }
-            
-            updateRowVisibility(rowIndex);
-            checkRowMasteryStyle(rowIndex);
+            });
         }
 
-        function updateRowVisibility(rowIndex) {
+        function syncRowSection(rowIndex) {
+            const sprite = activeSprites[rowIndex];
             const uRow = document.getElementById(`unmastered-row-${rowIndex}`);
             const mRow = document.getElementById(`mastered-row-${rowIndex}`);
             const uSpacer = document.getElementById(`u-spacer-row-${rowIndex}`);
             const mSpacer = document.getElementById(`m-spacer-row-${rowIndex}`);
-            
-            if (!uRow || !mRow) return;
 
-            const uHasContent = uRow.querySelector('.checkbox-container') !== null;
-            const mHasContent = mRow.querySelector('.checkbox-container') !== null;
-            
-            uRow.style.display = uHasContent ? '' : 'none';
-            mRow.style.display = mHasContent ? '' : 'none';
-            
-            if (uSpacer) uSpacer.style.display = uHasContent ? '' : 'none';
-            if (mSpacer) mSpacer.style.display = mHasContent ? '' : 'none';
-        }
+            if (!sprite || !uRow || !mRow) return;
 
-        function checkRowMasteryStyle(rowIndex) {
-            const mRow = document.getElementById(`mastered-row-${rowIndex}`);
-            if (!mRow) return;
-            const nameCell = mRow.querySelector('.sprite-name-cell');
-            
-            const sprite = activeSprites[rowIndex];
-            if (!sprite) return;
+            const safeSpriteId = sprite.name.replace(/[^a-zA-Z0-9]/g, '');
+            const isComplete = isSpriteFullyMastered(rowIndex);
 
-            let totalVariants = 0;
             activeVariants.forEach(v => {
-                if (sprite.images && (sprite.images[v.key] !== undefined && sprite.images[v.key] !== '')) {
-                    totalVariants++;
+                if (sprite.images && sprite.images[v.key] !== undefined && sprite.images[v.key] !== '') {
+                    const uniqueId = `${safeSpriteId}-${v.label}`;
+                    const content = document.getElementById(`content-${uniqueId}`);
+                    const uCell = document.getElementById(`uCell-${uniqueId}`);
+                    const mCell = document.getElementById(`mCell-${uniqueId}`);
+                    if (!content || !uCell || !mCell) return;
+
+                    if (isComplete) {
+                        if (content.parentElement !== mCell) mCell.appendChild(content);
+                        mCell.classList.remove('empty-cell');
+                        uCell.classList.add('empty-cell');
+                    } else {
+                        if (content.parentElement !== uCell) uCell.appendChild(content);
+                        uCell.classList.remove('empty-cell');
+                        mCell.classList.add('empty-cell');
+                    }
                 }
             });
 
-            const masteredCount = mRow.querySelectorAll('.checkbox-container').length;
-            if (totalVariants > 0 && masteredCount === totalVariants) {
-                nameCell.classList.add('row-complete');
-            } else {
-                nameCell.classList.remove('row-complete');
+            const mNameCell = mRow.querySelector('.sprite-name-cell');
+            if (mNameCell) {
+                if (isComplete) mNameCell.classList.add('row-complete');
+                else mNameCell.classList.remove('row-complete');
             }
+
+            uRow.style.display = isComplete ? 'none' : '';
+            mRow.style.display = isComplete ? '' : 'none';
+            if (uSpacer) uSpacer.style.display = isComplete ? 'none' : '';
+            if (mSpacer) mSpacer.style.display = isComplete ? '' : 'none';
         }
 
         function sortSection(tbody) {
@@ -1387,8 +1411,7 @@
             });
             
             activeSprites.forEach((_, rowIndex) => {
-                updateRowVisibility(rowIndex);
-                checkRowMasteryStyle(rowIndex);
+                syncRowSection(rowIndex);
             });
             
             sortSection(tableBody);
@@ -1412,8 +1435,7 @@
             });
             
             activeSprites.forEach((_, rowIndex) => {
-                updateRowVisibility(rowIndex);
-                checkRowMasteryStyle(rowIndex);
+                syncRowSection(rowIndex);
             });
             
             applyFilter();
