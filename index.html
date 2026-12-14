@@ -48,7 +48,7 @@
             border: 1px solid #dee2e6;
             border-radius: 8px;
             padding: 12px 16px;
-            margin: 0 auto 20px auto;
+            margin: 0 auto 16px auto;
             max-width: 850px;
         }
         .profile-panel select,
@@ -87,6 +87,40 @@
         .status-error { color: #dc3545; font-weight: bold; }
         .status-success { color: #28a745; font-weight: bold; }
         .status-info { color: #555; }
+
+        /* Season / Origin Filter Bar */
+        .season-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto 14px auto;
+            max-width: 950px;
+        }
+        .season-btn {
+            background-color: #e9ecef;
+            color: #333;
+            border: 1px solid #ced4da;
+            padding: 7px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        .season-btn:hover {
+            background-color: #dde2e6;
+            border-color: #adb5bd;
+        }
+        .season-btn.season-active {
+            background-color: #0056b3;
+            color: #ffffff;
+            border-color: #004494;
+            box-shadow: 0 2px 6px rgba(0, 86, 179, 0.35);
+            transform: translateY(-1px);
+        }
 
         .top-controls {
             display: flex;
@@ -486,6 +520,9 @@
         <div id="profile-status" class="profile-status status-info"></div>
     </div>
 
+    <!-- Season / Origin Filter Buttons -->
+    <div id="season-filter-bar" class="season-filter-bar"></div>
+
     <div class="top-controls">
         <button id="sort-toggle-btn" class="sort-btn" onclick="toggleSort()">🔤 Sort: Alphabetical</button>
     </div>
@@ -524,12 +561,14 @@
         const db = getDatabase(app);
 
         let activeVariants = []; // [{ key, label, cssClass, background, order, active }]
-        let activeSprites = [];  // [{ key, name, rarity, order, active, speciallabel, images }]
+        let allSprites = [];     // [{ key, name, rarity, order, active, origin, origins, speciallabel, images }]
+        let chaptersList = [];   // [{ key, name, order }]
 
         const tableBody = document.getElementById('checklist-table-body');
         const completedBody = document.getElementById('completed-table-body');
         
         let currentSort = localStorage.getItem('spriteSortPreference') || 'default';
+        let activeSeasonFilter = 'CURRENT'; // 'CURRENT' | 'ALL' | <chapter.name>
         let activeFilterColumn = null;
         let activeProfileKey = null;
         let activeProfileDisplayName = null;
@@ -562,6 +601,57 @@
             });
 
             styleEl.textContent = cssRules;
+        }
+
+        function buildSeasonFilterButtons() {
+            const bar = document.getElementById('season-filter-bar');
+            bar.innerHTML = '';
+
+            const buttons = [
+                { value: 'CURRENT', label: 'Current' },
+                { value: 'ALL', label: 'All' },
+                ...chaptersList.map(ch => ({ value: ch.name, label: ch.name }))
+            ];
+
+            buttons.forEach(btnInfo => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'season-btn' + (activeSeasonFilter === btnInfo.value ? ' season-active' : '');
+                btn.textContent = btnInfo.label;
+                btn.setAttribute('data-season', btnInfo.value);
+                btn.onclick = () => setSeasonFilter(btnInfo.value);
+                bar.appendChild(btn);
+            });
+        }
+
+        function setSeasonFilter(seasonValue) {
+            activeSeasonFilter = seasonValue;
+            document.querySelectorAll('#season-filter-bar .season-btn').forEach(btn => {
+                if (btn.getAttribute('data-season') === seasonValue) {
+                    btn.classList.add('season-active');
+                } else {
+                    btn.classList.remove('season-active');
+                }
+            });
+            applyFilter();
+        }
+
+        function spriteMatchesSeasonFilter(sprite) {
+            if (!sprite) return false;
+            if (activeSeasonFilter === 'ALL') return true;
+            if (activeSeasonFilter === 'CURRENT') return sprite.active === true;
+
+            const target = activeSeasonFilter.trim().toLowerCase();
+            const rawOrigins = sprite.origins !== undefined ? sprite.origins : sprite.origin;
+            if (!rawOrigins) return false;
+
+            if (Array.isArray(rawOrigins)) {
+                return rawOrigins.some(o => String(o).trim().toLowerCase() === target);
+            }
+            if (typeof rawOrigins === 'object') {
+                return Object.values(rawOrigins).some(o => String(o).trim().toLowerCase() === target);
+            }
+            return String(rawOrigins).trim().toLowerCase() === target;
         }
 
         function buildColgroupHTML(variants) {
@@ -613,7 +703,7 @@
             tableBody.innerHTML = '';
             completedBody.innerHTML = '';
 
-            activeSprites.forEach((sprite, index) => {
+            allSprites.forEach((sprite, index) => {
                 const safeSpriteId = sprite.name.replace(/[^a-zA-Z0-9]/g, '');
                 const defaultImage = (sprite.images && sprite.images.default) || '';
                 const specialOverride = sprite.speciallabel || sprite.specialLabel || '';
@@ -716,26 +806,34 @@
             const tableEl = document.getElementById('checklist-table');
 
             try {
-                const [variantsSnap, spritesSnap] = await Promise.all([
+                const [variantsSnap, spritesSnap, chaptersSnap] = await Promise.all([
                     get(ref(db, 'variants')),
-                    get(ref(db, 'sprites'))
+                    get(ref(db, 'sprites')),
+                    get(ref(db, 'chapters'))
                 ]);
 
                 const rawVariants = variantsSnap.val() || {};
                 const rawSprites = spritesSnap.val() || {};
+                const rawChapters = chaptersSnap.val() || {};
 
                 activeVariants = Object.entries(rawVariants)
                     .map(([key, val]) => ({ key, ...val }))
                     .filter(v => v.active === true)
                     .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
 
-                activeSprites = Object.entries(rawSprites)
+                allSprites = Object.entries(rawSprites)
                     .map(([key, val]) => ({ key, ...val }))
-                    .filter(s => s.active === true)
                     .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
 
-                if (activeVariants.length === 0 || activeSprites.length === 0) {
-                    loadingBanner.textContent = "No active sprites or variants found in database.";
+                chaptersList = Object.entries(rawChapters)
+                    .map(([key, val]) => ({ key, ...val }))
+                    .filter(c => c && c.name)
+                    .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+
+                buildSeasonFilterButtons();
+
+                if (activeVariants.length === 0 || allSprites.length === 0) {
+                    loadingBanner.textContent = "No active variants or sprites found in database.";
                     return;
                 }
 
@@ -751,7 +849,7 @@
                     loadInitialLocalProgress();
                 }
             } catch (err) {
-                console.error("Failed to load sprites/variants from Firebase:", err);
+                console.error("Failed to load sprites/variants/chapters from Firebase:", err);
                 loadingBanner.textContent = "Error loading sprites and variants from database. Please refresh.";
                 loadingBanner.style.color = "#dc3545";
             }
@@ -770,7 +868,7 @@
         }
 
         function getCurrentStateSnapshot() {
-            // Preserve any existing saved progress for currently inactive sprites/variants
+            // Preserve any existing saved progress for variants not currently rendered
             const baseCheckboxes = (cachedLoadedProfileData && cachedLoadedProfileData.checkboxes)
                 ? { ...cachedLoadedProfileData.checkboxes }
                 : {};
@@ -821,7 +919,7 @@
                 updateCellPosition(checkbox.id);
             });
 
-            activeSprites.forEach((_, rowIndex) => {
+            allSprites.forEach((_, rowIndex) => {
                 syncRowSection(rowIndex);
             });
 
@@ -1082,7 +1180,7 @@
             const uRows = Array.from(document.getElementById('checklist-table-body').querySelectorAll('tr.main-sprite-row'));
             const mRows = Array.from(document.getElementById('completed-table-body').querySelectorAll('tr.main-sprite-row'));
             
-            activeSprites.forEach((_, index) => syncRowSection(index));
+            allSprites.forEach((_, index) => syncRowSection(index));
 
             if (activeFilterColumn) {
                 uRows.forEach(row => {
@@ -1134,7 +1232,7 @@
         }
 
         function isSpriteFullyMastered(rowIndex) {
-            const sprite = activeSprites[rowIndex];
+            const sprite = allSprites[rowIndex];
             if (!sprite) return false;
             const safeSpriteId = sprite.name.replace(/[^a-zA-Z0-9]/g, '');
 
@@ -1306,7 +1404,6 @@
             const uCell = document.getElementById(`uCell-${uniqueId}`);
             const mCell = document.getElementById(`mCell-${uniqueId}`);
 
-            // Apply green mastered style or checked style to both unmastered and mastered cells
             [uCell, mCell].forEach(cell => {
                 if (!cell) return;
                 if (isCrownActive) {
@@ -1324,7 +1421,7 @@
         }
 
         function syncRowSection(rowIndex) {
-            const sprite = activeSprites[rowIndex];
+            const sprite = allSprites[rowIndex];
             const uRow = document.getElementById(`unmastered-row-${rowIndex}`);
             const mRow = document.getElementById(`mastered-row-${rowIndex}`);
             const uSpacer = document.getElementById(`u-spacer-row-${rowIndex}`);
@@ -1334,6 +1431,7 @@
 
             const safeSpriteId = sprite.name.replace(/[^a-zA-Z0-9]/g, '');
             const isComplete = isSpriteFullyMastered(rowIndex);
+            const matchesSeason = spriteMatchesSeasonFilter(sprite);
 
             activeVariants.forEach(v => {
                 if (sprite.images && sprite.images[v.key] !== undefined && sprite.images[v.key] !== '') {
@@ -1359,6 +1457,14 @@
             if (mNameCell) {
                 if (isComplete) mNameCell.classList.add('row-complete');
                 else mNameCell.classList.remove('row-complete');
+            }
+
+            if (!matchesSeason) {
+                uRow.style.display = 'none';
+                mRow.style.display = 'none';
+                if (uSpacer) uSpacer.style.display = 'none';
+                if (mSpacer) mSpacer.style.display = 'none';
+                return;
             }
 
             uRow.style.display = isComplete ? 'none' : '';
@@ -1410,7 +1516,7 @@
                 updateCellPosition(checkbox.id);
             });
             
-            activeSprites.forEach((_, rowIndex) => {
+            allSprites.forEach((_, rowIndex) => {
                 syncRowSection(rowIndex);
             });
             
@@ -1434,7 +1540,7 @@
                 updateCellPosition(cb.id);
             });
             
-            activeSprites.forEach((_, rowIndex) => {
+            allSprites.forEach((_, rowIndex) => {
                 syncRowSection(rowIndex);
             });
             
