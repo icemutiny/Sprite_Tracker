@@ -10,8 +10,10 @@
             font-family: -apple-system, BlinkMacSystemFont, "Gemunu Libre Medium", Roboto, Helvetica, Arial, sans-serif; font-size: 1.25em;
             background-color: #f4f4f9;
             color: #333;
-            max-width: 1450px; 
-            margin: 40px auto;
+            width: max-content;
+            min-width: 680px;
+            box-sizing: border-box;
+            margin: 30px auto;
             padding: 20px;
             background: white;
             border-radius: 8px;
@@ -107,7 +109,10 @@
         .sort-btn.sort-active:hover { background-color: #138496; }
         
         table {
-            width: 100%;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            table-layout: fixed;
             border-collapse: separate;
             border-spacing: 0;
             margin-bottom: 20px;
@@ -123,14 +128,15 @@
         }
         th, td {
             border: 1px solid #ddd;
-            padding: 8px 6px;
+            padding: 8px 5px;
             text-align: center;
+            box-sizing: border-box;
         }
         th {
             background-color: #0056b3;
             color: white;
             font-weight: bold;
-            font-size: 0.90em;
+            font-size: 0.85em;
             text-shadow: 
                 -1px -1px 2px rgba(0,0,0,0.5), 
                 1px -1px 2px rgba(0,0,0,0.5), 
@@ -160,41 +166,22 @@
             border: 1px solid #a89442;
         }
 
-        /* Special Header & Cell Backgrounds */
-        th.th-special, td.col-special:not(.na-cell):not(.empty-cell) { 
-            background: linear-gradient(rgb(58, 42, 158) 0px, rgb(91, 47, 143) 45%, transparent 100%), #111;
-            border: 1px solid rgb(91, 47, 143);
-        }
-
-        /* Image-Based Variant Headers & Cell Backgrounds */
-        th.th-infinite, td.col-infinite:not(.na-cell):not(.empty-cell) { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/i.webp');
-            background-size: cover; background-position: center; border: 1px solid #4a7f9e;
-        }
-        th.th-gold, td.col-gold:not(.na-cell):not(.empty-cell) { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/gold.webp');
-            background-size: cover; background-position: center; border: 1px solid #b87c00;
-        }
-        th.th-quack, td.col-quack:not(.na-cell):not(.empty-cell) { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/quack.webp');
-            background-size: cover; background-position: center; border: 1px solid #b37d00;
-        }
-        th.th-gummy, td.col-gummy:not(.na-cell):not(.empty-cell) { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/candy.webp');
-            background-size: cover; background-position: center; border: 1px solid #992667;
-        }
-        th.th-galaxy, td.col-galaxy:not(.na-cell):not(.empty-cell) { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/galaxy.webp');
-            background-size: cover; background-position: center; border: 1px solid #2b1d5e;
-        }
-        th.th-gem, td.col-gem:not(.na-cell):not(.empty-cell) { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/gem.webp');
-            background-size: cover; background-position: center; border: 1px solid #167a6e;
-        }
-        th.th-holofoil, td.col-holofoil:not(.na-cell):not(.empty-cell) { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/holofoil.webp');
-            background-size: cover; background-position: center; border: 1px solid #4c6c8a;
-        }
+        /* Variant-Specific Border Accents */
+        th.th-special, td.col-special:not(.na-cell):not(.empty-cell) { border: 1px solid rgb(91, 47, 143); }
+        th.th-infinite, td.col-infinite:not(.na-cell):not(.empty-cell) { border: 1px solid #4a7f9e; }
+        th.th-gold, td.col-gold:not(.na-cell):not(.empty-cell) { border: 1px solid #b87c00; }
+        th.th-quack, td.col-quack:not(.na-cell):not(.empty-cell) { border: 1px solid #b37d00; }
+        th.th-gummy, td.col-gummy:not(.na-cell):not(.empty-cell) { border: 1px solid #992667; }
+        th.th-galaxy, td.col-galaxy:not(.na-cell):not(.empty-cell) { border: 1px solid #2b1d5e; }
+        th.th-gem, td.col-gem:not(.na-cell):not(.empty-cell) { border: 1px solid #167a6e; }
+        th.th-holofoil, td.col-holofoil:not(.na-cell):not(.empty-cell) { border: 1px solid #4c6c8a; }
+        th.th-cube, td.col-cube:not(.na-cell):not(.empty-cell) { border: 1px solid #6b2d8f; }
+        th.th-cheatmaster, td.col-cheatmaster:not(.na-cell):not(.empty-cell) { border: 1px solid #2e8b57; }
+        th.th-loothacker, td.col-loothacker:not(.na-cell):not(.empty-cell) { border: 1px solid #1f7a8c; }
+        th.th-bountyhunter, td.col-bountyhunter:not(.na-cell):not(.empty-cell) { border: 1px solid #8b2635; }
+        th.th-fortune, td.col-fortune:not(.na-cell):not(.empty-cell) { border: 1px solid #b58900; }
+        th.th-cursed, td.col-cursed:not(.na-cell):not(.empty-cell) { border: 1px solid #3a5a40; }
+        th.th-trick-or-treat, td.col-trick-or-treat:not(.na-cell):not(.empty-cell) { border: 1px solid #c85a17; }
 
         .section-header-row th { margin-top: 20px; }
         .completed-header-bg th { background: #ffc107 !important; color: #212529 !important; text-shadow: none !important; }
@@ -230,7 +217,6 @@
             font-weight: bold; 
             background-color: transparent; 
             color: #111; 
-            width: 19%; 
             position: relative; 
             overflow: visible;
         }
@@ -238,15 +224,15 @@
             z-index: 999;
         }
         .sprite-name-wrapper { display: flex; align-items: center; white-space: nowrap; position: relative; z-index: 10; }
-        .sprite-name-text { font-family: 'Gemunu Libre Medium', sans-serif; letter-spacing: 1px; font-size: 1.2em; }
-        .rarity-badge { display: inline-block; width: 70px; padding: 3px 0; border-radius: 4px; margin-right: 10px; flex-shrink: 0; text-align: center; font-size: 0.65em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid rgba(0,0,0,0.3); box-shadow: inset 0 0 4px rgba(255,255,255,0.3); color: white; text-shadow: 0 2px 3px rgba(0,0,0,0.8); }
+        .sprite-name-text { font-family: 'Gemunu Libre Medium', sans-serif; letter-spacing: 0.5px; font-size: 1.1em; }
+        .rarity-badge { display: inline-block; width: 64px; padding: 3px 0; border-radius: 4px; margin-right: 8px; flex-shrink: 0; text-align: center; font-size: 0.62em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid rgba(0,0,0,0.3); box-shadow: inset 0 0 4px rgba(255,255,255,0.3); color: white; text-shadow: 0 2px 3px rgba(0,0,0,0.8); }
         .rarity-Common { background-color: #8c8c8c; } .rarity-Rare { background-color: #32e6ff; } .rarity-Epic { background-color: #9b62ff; } .rarity-Legendary { background-color: #ffa12b; } .rarity-Mythic { background-color: #ffe16d; } .rarity-Iconic { background-color: #ffe16d; } 
 
         .sprite-photo { 
-            width: 38px; 
-            height: 38px; 
+            width: 34px; 
+            height: 34px; 
             border-radius: 4px; 
-            margin-right: 8px; 
+            margin-right: 7px; 
             object-fit: contain; 
             flex-shrink: 0; 
             cursor: pointer; 
@@ -279,7 +265,7 @@
             position: relative; z-index: 2; overflow: hidden; 
         }
 
-        /* Hover Preview Backgrounds */
+        /* Default Rarity Hover Preview Backgrounds */
         tr.rarity-row-Rare .variant-hover-container.col-default .variant-hover-inner { 
             background: linear-gradient(180deg, #104273 0, transparent 100%), #111; 
         }
@@ -292,44 +278,13 @@
         tr.rarity-row-Mythic .variant-hover-container.col-default .variant-hover-inner { 
             background: linear-gradient(180deg, #a89442 0, transparent 100%), #111; 
         }
-        .variant-hover-container.col-special .variant-hover-inner { 
-            background: linear-gradient(rgb(58, 42, 158) 0px, rgb(91, 47, 143) 45%, transparent 100%), #111; 
-        }
-        .variant-hover-container.col-infinite .variant-hover-inner { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/i.webp'); 
-            background-size: cover; background-position: center;
-        }
-        .variant-hover-container.col-gold .variant-hover-inner { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/gold.webp'); 
-            background-size: cover; background-position: center;
-        }
-        .variant-hover-container.col-quack .variant-hover-inner { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/quack.webp'); 
-            background-size: cover; background-position: center;
-        }
-        .variant-hover-container.col-gummy .variant-hover-inner { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/candy.webp'); 
-            background-size: cover; background-position: center;
-        }
-        .variant-hover-container.col-galaxy .variant-hover-inner { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/galaxy.webp'); 
-            background-size: cover; background-position: center;
-        }
-        .variant-hover-container.col-gem .variant-hover-inner { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/gem.webp'); 
-            background-size: cover; background-position: center;
-        }
-        .variant-hover-container.col-holofoil .variant-hover-inner { 
-            background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('https://fortnite.gg/img/x/sprites/rarities/holofoil.webp'); 
-            background-size: cover; background-position: center;
-        }
 
         .variant-hover-photo { position: relative; z-index: 5; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 15px rgba(255, 255, 255, 1.5)); }
 
         .image-modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); justify-content: center; align-items: center; }
         .image-modal img { max-width: 90%; max-height: 90%; border-radius: 8px; box-shadow: 0 5px 25px rgba(0,0,0,0.9); background: black; padding: 10px; }
 
-        .checkbox-cell { transition: background 0.2s ease, box-shadow 0.2s ease; width: 9%; position: relative; }
+        .checkbox-cell { transition: background 0.2s ease, box-shadow 0.2s ease; position: relative; }
         .checkbox-cell:hover { z-index: 999; }
         
         .checkbox-container { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; position: relative; z-index: 3;}
@@ -340,21 +295,22 @@
             justify-content: center; 
             width: 100%; 
             background-color: rgba(0,0,0,0.6); 
-            padding: 2px 4px; 
+            padding: 2px 3px; 
             border-radius: 4px; 
             position: relative; 
             z-index: 10;
             box-sizing: border-box;
         }
         
-        input[type="checkbox"] { margin-right: 4px; width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+        input[type="checkbox"] { margin-right: 4px; width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
         
         label { 
             cursor: pointer; 
             user-select: none; 
-            font-size: 0.80em; 
+            font-size: 0.74em; 
             font-weight: 700; 
             color: #ffffff; 
+            line-height: 1.1;
             text-shadow: 
                 -1px -1px 2px rgba(0,0,0,0.9), 
                 1px -1px 2px rgba(0,0,0,0.9), 
@@ -390,7 +346,19 @@
                 0 0 8px rgba(255,255,255,0.6);
         }
 
-        .na-cell, .empty-cell {
+        .na-cell {
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(0, 0, 0, 0.22),
+                rgba(0, 0, 0, 0.22) 1.5px,
+                transparent 1.5px,
+                transparent 5px
+            ) !important;
+            border: 1px solid #e0e0e0 !important;
+            pointer-events: none;
+        }
+
+        .empty-cell {
             background: transparent !important;
             border: none !important;
             box-shadow: none !important;
@@ -500,9 +468,17 @@
             animation: flightPulse 2s ease-in-out forwards;
         }
 
+        .loading-banner {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+            font-size: 1.1em;
+        }
+
         .reset-btn { display: block; margin: 20px auto 0 auto; background-color: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
         .reset-btn:hover { background-color: #bd2130; }
     </style>
+    <style id="dynamic-variant-styles"></style>
 </head>
 <body>
     <h1>Fortnite Sprites Checklist</h1>
@@ -528,43 +504,13 @@
         <button id="sort-toggle-btn" class="sort-btn" onclick="toggleSort()">🔤 Sort: Alphabetical</button>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Sprite Name</th>
-                <th class="th-default filter-header" onclick="toggleFilter('default')" title="Click to filter unchecked">Default</th>
-                <th class="th-infinite filter-header" onclick="toggleFilter('infinite')" title="Click to filter unchecked">Infinite</th>
-                <th class="th-special filter-header" onclick="toggleFilter('special')" title="Click to filter unchecked">Special</th>
-                <th class="th-gold filter-header" onclick="toggleFilter('gold')" title="Click to filter unchecked">Gold</th>
-                <th class="th-quack filter-header" onclick="toggleFilter('quack')" title="Click to filter unchecked">Quack</th>
-                <th class="th-gummy filter-header" onclick="toggleFilter('gummy')" title="Click to filter unchecked">Gummy</th>
-                <th class="th-galaxy filter-header" onclick="toggleFilter('galaxy')" title="Click to filter unchecked">Galaxy</th>
-                <th class="th-gem filter-header" onclick="toggleFilter('gem')" title="Click to filter unchecked">Gem</th>
-                <th class="th-holofoil filter-header" onclick="toggleFilter('holofoil')" title="Click to filter unchecked">Holofoil</th>
-            </tr>
-            <tr class="card-spacer"><td colspan="10"></td></tr>
-        </thead>
+    <div id="loading-banner" class="loading-banner">Loading active sprites and variants from database...</div>
+
+    <table id="checklist-table" style="display: none;">
+        <colgroup id="table-colgroup"></colgroup>
+        <thead id="main-thead"></thead>
         <tbody id="checklist-table-body"></tbody>
-        <tbody id="completed-header" style="display: none;">
-            <tr class="card-spacer"><td colspan="10"></td></tr>
-            <tr class="section-header-row completed-header-bg">
-                <th colspan="10">Mastered Sprites</th>
-            </tr>
-            <tr class="header-sub-spacer"><td colspan="10"></td></tr>
-            <tr>
-                <th>Sprite Name</th>
-                <th class="th-default filter-header" onclick="toggleFilter('default')" title="Click to filter unchecked">Default</th>
-                <th class="th-infinite filter-header" onclick="toggleFilter('infinite')" title="Click to filter unchecked">Infinite</th>
-                <th class="th-special filter-header" onclick="toggleFilter('special')" title="Click to filter unchecked">Special</th>
-                <th class="th-gold filter-header" onclick="toggleFilter('gold')" title="Click to filter unchecked">Gold</th>
-                <th class="th-quack filter-header" onclick="toggleFilter('quack')" title="Click to filter unchecked">Quack</th>
-                <th class="th-gummy filter-header" onclick="toggleFilter('gummy')" title="Click to filter unchecked">Gummy</th>
-                <th class="th-galaxy filter-header" onclick="toggleFilter('galaxy')" title="Click to filter unchecked">Galaxy</th>
-                <th class="th-gem filter-header" onclick="toggleFilter('gem')" title="Click to filter unchecked">Gem</th>
-                <th class="th-holofoil filter-header" onclick="toggleFilter('holofoil')" title="Click to filter unchecked">Holofoil</th>
-            </tr>
-            <tr class="card-spacer"><td colspan="10"></td></tr>
-        </tbody>
+        <tbody id="completed-header" style="display: none;"></tbody>
         <tbody id="completed-table-body"></tbody>
     </table>
 
@@ -591,23 +537,9 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        const sprites = [
-            { name: "Water", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Unvault_Ch7S3_ui_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Gold_ui_L.webp", quack: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Quack_ui_L.webp", gummy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Candy_ui_L.webp", galaxy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Galaxy_ui_L.webp", gem: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Gem_ui_L.webp", holofoil: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Water_Holofoil_ui_L.webp" } },
-            { name: "Ghost", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Unvault_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Gold_L.webp", gummy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Candy_L.webp", galaxy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Galaxy_L.webp", holofoil: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Ghost_Holo_L.webp" } },
-            { name: "Peeky Peely", rarity: "Legendary", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_ui_L.webp", gold: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Gold_ui_L.webp", gummy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Candy_ui_L.webp", galaxy: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Galaxy_ui_L.webp", holofoil: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Peely_Holofoil_ui_L.webp" } },
-            { name: "Nox", rarity: "Legendary", specialLabel: "Out of Time", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Nox_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Nox_Infinite_L.webp", special: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Nox_Special_L.webp" } },
-            { name: "Specks", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Owl_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Owl_Infinite_L.webp" } },
-            { name: "Stitchup", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Dr_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Dr_Infinite_L.webp" } },
-            { name: "Fixem", rarity: "Rare", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Motorhead_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Motorhead_Infinite_L.webp" } },
-            { name: "Burdie", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Burdee_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Burdee_Infinite_L.webp" } },
-            { name: "Durrry", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Durr_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Durr_Infinite_L.webp" } },
-            { name: "Maddival", rarity: "Epic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Knight_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Knight_Infinite_L.webp" } },
-            { name: "Cammo", rarity: "Legendary", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Commando_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Commando_Infinite_L.webp" } },
-            { name: "Dirk", rarity: "Legendary", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Assassin_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Assassin_Infinite_L.webp" } },
-            { name: "Fin", rarity: "Mythic", images: { default: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Infinity_L.webp", infinite: "https://fortnite.gg/img/x/sprites/icons/T_Icon_BR_Creature_Sprite_Infinity_Infinite_L.webp" } }
-        ];
+        let activeVariants = []; // [{ key, label, cssClass, background, order, active }]
+        let activeSprites = [];  // [{ key, name, rarity, order, active, speciallabel, images }]
 
-        const finishes = ["Default", "Infinite", "Special", "Gold", "Quack", "Gummy", "Galaxy", "Gem", "Holofoil"];
         const tableBody = document.getElementById('checklist-table-body');
         const completedBody = document.getElementById('completed-table-body');
         
@@ -616,105 +548,232 @@
         let activeProfileKey = null;
         let activeProfileDisplayName = null;
         let cachedProfileNames = {}; // { normalizedKey: displayName }
+        let cachedLoadedProfileData = null;
 
-        // Build Table Rows
-        sprites.forEach((sprite, index) => {
-            const safeSpriteId = sprite.name.replace(/[^a-zA-Z0-9]/g, '');
-            const defaultImage = (sprite.images && sprite.images.default) || '';
-            
-            const uRow = document.createElement('tr');
-            uRow.id = `unmastered-row-${index}`;
-            uRow.className = `main-sprite-row rarity-row-${sprite.rarity}`;
-            uRow.setAttribute('data-index', index); 
-            uRow.setAttribute('data-name', sprite.name.toLowerCase()); 
-            
-            const uNameCell = document.createElement('td');
-            uNameCell.className = 'sprite-name-cell';
-            uNameCell.innerHTML = `
-                <div class="sprite-name-wrapper">
-                    <span class="rarity-badge rarity-${sprite.rarity}">${sprite.rarity}</span>
-                    <img class="sprite-photo" src="${defaultImage}" alt="${sprite.name} Photo" onclick="openModal('${defaultImage}')" onerror="this.src='https://via.placeholder.com/40x40?text=Sprite'">
-                    <span class="sprite-name-text">${sprite.name}</span>
-                </div>
-            `;
-            uRow.appendChild(uNameCell);
-            
-            const mRow = document.createElement('tr');
-            mRow.id = `mastered-row-${index}`;
-            mRow.className = `main-sprite-row rarity-row-${sprite.rarity}`;
-            mRow.setAttribute('data-index', index); 
-            mRow.setAttribute('data-name', sprite.name.toLowerCase()); 
-            mRow.style.display = 'none'; 
-            
-            const mNameCell = document.createElement('td');
-            mNameCell.className = 'sprite-name-cell';
-            mNameCell.innerHTML = uNameCell.innerHTML; 
-            mRow.appendChild(mNameCell);
-            
-            finishes.forEach((finish) => {
-                const finishClass = finish.toLowerCase(); 
-                let finishDisplayName = (finish === "Special" && sprite.specialLabel) ? sprite.specialLabel : finish;
-                const uniqueId = `${safeSpriteId}-${finish}`;
-                
-                const uCell = document.createElement('td');
-                uCell.id = `uCell-${uniqueId}`;
-                
-                const mCell = document.createElement('td');
-                mCell.id = `mCell-${uniqueId}`;
-                
-                const hasVariant = sprite.images && (sprite.images[finishClass] !== undefined);
-                
-                if (!hasVariant) {
-                    uCell.className = `checkbox-cell col-${finishClass} na-cell`;
-                    mCell.className = `checkbox-cell col-${finishClass} na-cell empty-cell`;
-                } else {
-                    uCell.className = `checkbox-cell col-${finishClass}`;
-                    mCell.className = `checkbox-cell col-${finishClass} empty-cell`; 
-                    
-                    const imgPath = sprite.images[finishClass];
-                    
-                    const content = document.createElement('div');
-                    content.id = `content-${uniqueId}`;
-                    content.className = 'checkbox-container';
-                    content.setAttribute('data-row-index', index);
-                    content.innerHTML = `
-                        <div class="checkbox-row">
-                            <input type="checkbox" id="${uniqueId}" onchange="saveCheckboxProgress(this)">
-                            <label for="${uniqueId}">${finishDisplayName}</label>
-                        </div>
-                        <img class="mastery-crown" id="crown-${uniqueId}" src="https://fortnite.gg/img/x/sprites/crown.webp" alt="Mastery Crown" onclick="toggleCrown('${uniqueId}', this)" title="Mark as Mastered">
-                        <div class="variant-hover-container col-${finishClass}">
-                            <div class="variant-hover-inner">
-                                <img class="variant-hover-photo" src="${imgPath}" alt="${sprite.name} ${finishDisplayName}" onerror="this.src='https://via.placeholder.com/260x260?text=Sprite'">
-                            </div>
-                        </div>
-                    `;
-                    
-                    uCell.appendChild(content);
-                }
-                uRow.appendChild(uCell);
-                mRow.appendChild(mCell);
+        // --- Dynamic Catalog Loading & Rendering ---
+
+        function injectDynamicVariantStyles(variants) {
+            const styleEl = document.getElementById('dynamic-variant-styles');
+            let cssRules = '';
+
+            variants.forEach(v => {
+                if (!v.background) return;
+                const cleanBg = String(v.background).replace(/;+$/, '').trim();
+                const isUrl = /^https?:\/\//i.test(cleanBg);
+                const cssClass = v.cssClass || v.key;
+
+                const bgRule = isUrl
+                    ? `background: linear-gradient(to bottom right, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%), url('${cleanBg}'); background-size: cover; background-position: center;`
+                    : `background: ${cleanBg};`;
+
+                cssRules += `
+                    th.th-${cssClass},
+                    td.col-${cssClass}:not(.na-cell):not(.empty-cell),
+                    .variant-hover-container.col-${cssClass} .variant-hover-inner {
+                        ${bgRule}
+                    }
+                `;
             });
-            
-            tableBody.appendChild(uRow);
-            const uSpacer = document.createElement('tr');
-            uSpacer.id = `u-spacer-row-${index}`;
-            uSpacer.className = 'card-spacer';
-            uSpacer.innerHTML = `<td colspan="10"></td>`;
-            tableBody.appendChild(uSpacer);
 
-            completedBody.appendChild(mRow);
-            const mSpacer = document.createElement('tr');
-            mSpacer.id = `m-spacer-row-${index}`;
-            mSpacer.className = 'card-spacer';
-            mSpacer.innerHTML = `<td colspan="10"></td>`;
-            completedBody.appendChild(mSpacer);
-        });
+            styleEl.textContent = cssRules;
+        }
+
+        function buildColgroupHTML(variants) {
+            const nameColWidth = 245;
+            const fixedVariantWidth = 110;
+
+            const variantCols = variants
+                .map(() => `<col style="width: ${fixedVariantWidth}px;">`)
+                .join('');
+
+            return `<col style="width: ${nameColWidth}px;">${variantCols}`;
+        }
+
+        function buildHeaderRowHTML(variants) {
+            const variantHeaders = variants.map(v => {
+                const cssClass = v.cssClass || v.key;
+                return `<th class="th-${cssClass} filter-header" onclick="toggleFilter('${cssClass}')" title="Click to filter unchecked">${v.label}</th>`;
+            }).join('');
+
+            return `
+                <tr>
+                    <th>Sprite Name</th>
+                    ${variantHeaders}
+                </tr>
+            `;
+        }
+
+        function buildTableStructure() {
+            const totalCols = activeVariants.length + 1;
+            const headerRowHTML = buildHeaderRowHTML(activeVariants);
+
+            document.getElementById('table-colgroup').innerHTML = buildColgroupHTML(activeVariants);
+
+            document.getElementById('main-thead').innerHTML = `
+                ${headerRowHTML}
+                <tr class="card-spacer"><td colspan="${totalCols}"></td></tr>
+            `;
+
+            document.getElementById('completed-header').innerHTML = `
+                <tr class="card-spacer"><td colspan="${totalCols}"></td></tr>
+                <tr class="section-header-row completed-header-bg">
+                    <th colspan="${totalCols}">Mastered Sprites</th>
+                </tr>
+                <tr class="header-sub-spacer"><td colspan="${totalCols}"></td></tr>
+                ${headerRowHTML}
+                <tr class="card-spacer"><td colspan="${totalCols}"></td></tr>
+            `;
+
+            tableBody.innerHTML = '';
+            completedBody.innerHTML = '';
+
+            activeSprites.forEach((sprite, index) => {
+                const safeSpriteId = sprite.name.replace(/[^a-zA-Z0-9]/g, '');
+                const defaultImage = (sprite.images && sprite.images.default) || '';
+                const specialOverride = sprite.speciallabel || sprite.specialLabel || '';
+
+                const uRow = document.createElement('tr');
+                uRow.id = `unmastered-row-${index}`;
+                uRow.className = `main-sprite-row rarity-row-${sprite.rarity}`;
+                uRow.setAttribute('data-index', index);
+                uRow.setAttribute('data-name', sprite.name.toLowerCase());
+
+                const uNameCell = document.createElement('td');
+                uNameCell.className = 'sprite-name-cell';
+                uNameCell.innerHTML = `
+                    <div class="sprite-name-wrapper">
+                        <span class="rarity-badge rarity-${sprite.rarity}">${sprite.rarity}</span>
+                        <img class="sprite-photo" src="${defaultImage}" alt="${sprite.name} Photo" onclick="openModal('${defaultImage}')" onerror="this.src='https://via.placeholder.com/40x40?text=Sprite'">
+                        <span class="sprite-name-text">${sprite.name}</span>
+                    </div>
+                `;
+                uRow.appendChild(uNameCell);
+
+                const mRow = document.createElement('tr');
+                mRow.id = `mastered-row-${index}`;
+                mRow.className = `main-sprite-row rarity-row-${sprite.rarity}`;
+                mRow.setAttribute('data-index', index);
+                mRow.setAttribute('data-name', sprite.name.toLowerCase());
+                mRow.style.display = 'none';
+
+                const mNameCell = document.createElement('td');
+                mNameCell.className = 'sprite-name-cell';
+                mNameCell.innerHTML = uNameCell.innerHTML;
+                mRow.appendChild(mNameCell);
+
+                activeVariants.forEach((variant) => {
+                    const variantKey = variant.key;
+                    const variantCssClass = variant.cssClass || variantKey;
+                    const finishDisplayName = (variantKey === 'special' && specialOverride)
+                        ? specialOverride
+                        : variant.label;
+                    const uniqueId = `${safeSpriteId}-${variant.label}`;
+
+                    const uCell = document.createElement('td');
+                    uCell.id = `uCell-${uniqueId}`;
+
+                    const mCell = document.createElement('td');
+                    mCell.id = `mCell-${uniqueId}`;
+
+                    const hasVariant = sprite.images && (sprite.images[variantKey] !== undefined && sprite.images[variantKey] !== '');
+
+                    if (!hasVariant) {
+                        uCell.className = `checkbox-cell col-${variantCssClass} na-cell`;
+                        mCell.className = `checkbox-cell col-${variantCssClass} na-cell empty-cell`;
+                    } else {
+                        uCell.className = `checkbox-cell col-${variantCssClass}`;
+                        mCell.className = `checkbox-cell col-${variantCssClass} empty-cell`;
+
+                        const imgPath = sprite.images[variantKey];
+
+                        const content = document.createElement('div');
+                        content.id = `content-${uniqueId}`;
+                        content.className = 'checkbox-container';
+                        content.setAttribute('data-row-index', index);
+                        content.innerHTML = `
+                            <div class="checkbox-row">
+                                <input type="checkbox" id="${uniqueId}" onchange="saveCheckboxProgress(this)">
+                                <label for="${uniqueId}">${finishDisplayName}</label>
+                            </div>
+                            <img class="mastery-crown" id="crown-${uniqueId}" src="https://fortnite.gg/img/x/sprites/crown.webp" alt="Mastery Crown" onclick="toggleCrown('${uniqueId}', this)" title="Mark as Mastered">
+                            <div class="variant-hover-container col-${variantCssClass}">
+                                <div class="variant-hover-inner">
+                                    <img class="variant-hover-photo" src="${imgPath}" alt="${sprite.name} ${finishDisplayName}" onerror="this.src='https://via.placeholder.com/260x260?text=Sprite'">
+                                </div>
+                            </div>
+                        `;
+
+                        uCell.appendChild(content);
+                    }
+                    uRow.appendChild(uCell);
+                    mRow.appendChild(mCell);
+                });
+
+                tableBody.appendChild(uRow);
+                const uSpacer = document.createElement('tr');
+                uSpacer.id = `u-spacer-row-${index}`;
+                uSpacer.className = 'card-spacer';
+                uSpacer.innerHTML = `<td colspan="${totalCols}"></td>`;
+                tableBody.appendChild(uSpacer);
+
+                completedBody.appendChild(mRow);
+                const mSpacer = document.createElement('tr');
+                mSpacer.id = `m-spacer-row-${index}`;
+                mSpacer.className = 'card-spacer';
+                mSpacer.innerHTML = `<td colspan="${totalCols}"></td>`;
+                completedBody.appendChild(mSpacer);
+            });
+        }
+
+        async function loadCatalogFromDatabase() {
+            const loadingBanner = document.getElementById('loading-banner');
+            const tableEl = document.getElementById('checklist-table');
+
+            try {
+                const [variantsSnap, spritesSnap] = await Promise.all([
+                    get(ref(db, 'variants')),
+                    get(ref(db, 'sprites'))
+                ]);
+
+                const rawVariants = variantsSnap.val() || {};
+                const rawSprites = spritesSnap.val() || {};
+
+                activeVariants = Object.entries(rawVariants)
+                    .map(([key, val]) => ({ key, ...val }))
+                    .filter(v => v.active === true)
+                    .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+
+                activeSprites = Object.entries(rawSprites)
+                    .map(([key, val]) => ({ key, ...val }))
+                    .filter(s => s.active === true)
+                    .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+
+                if (activeVariants.length === 0 || activeSprites.length === 0) {
+                    loadingBanner.textContent = "No active sprites or variants found in database.";
+                    return;
+                }
+
+                injectDynamicVariantStyles(activeVariants);
+                buildTableStructure();
+
+                loadingBanner.style.display = 'none';
+                tableEl.style.display = '';
+
+                if (activeProfileKey && cachedLoadedProfileData) {
+                    applyStateToUI(cachedLoadedProfileData);
+                } else {
+                    loadInitialLocalProgress();
+                }
+            } catch (err) {
+                console.error("Failed to load sprites/variants from Firebase:", err);
+                loadingBanner.textContent = "Error loading sprites and variants from database. Please refresh.";
+                loadingBanner.style.color = "#dc3545";
+            }
+        }
 
         // --- Helper & Firebase Sync Functions ---
 
         function normalizeProfileKey(name) {
-            // Firebase RTDB keys cannot contain . # $ [ ] /
             return name.trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
         }
 
@@ -725,25 +784,42 @@
         }
 
         function getCurrentStateSnapshot() {
-            const checkboxes = {};
-            const crowns = {};
+            // Preserve any existing saved progress for currently inactive sprites/variants
+            const baseCheckboxes = (cachedLoadedProfileData && cachedLoadedProfileData.checkboxes)
+                ? { ...cachedLoadedProfileData.checkboxes }
+                : {};
+            const baseCrowns = (cachedLoadedProfileData && cachedLoadedProfileData.crowns)
+                ? { ...cachedLoadedProfileData.crowns }
+                : {};
+
             document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-                if (cb.checked) checkboxes[cb.id] = true;
+                if (cb.checked) {
+                    baseCheckboxes[cb.id] = true;
+                } else {
+                    delete baseCheckboxes[cb.id];
+                }
             });
+
             document.querySelectorAll('.mastery-crown').forEach(cr => {
-                if (cr.classList.contains('active')) crowns[cr.id] = true;
+                if (cr.classList.contains('active')) {
+                    baseCrowns[cr.id] = true;
+                } else {
+                    delete baseCrowns[cr.id];
+                }
             });
+
             return {
-                checkboxes,
-                crowns,
+                checkboxes: baseCheckboxes,
+                crowns: baseCrowns,
                 sortPreference: currentSort
             };
         }
 
         function applyStateToUI(stateData) {
-            const checkboxesData = (stateData && stateData.checkboxes) || {};
-            const crownsData = (stateData && stateData.crowns) || {};
-            currentSort = (stateData && stateData.sortPreference) || 'default';
+            cachedLoadedProfileData = stateData || {};
+            const checkboxesData = cachedLoadedProfileData.checkboxes || {};
+            const crownsData = cachedLoadedProfileData.crowns || {};
+            currentSort = cachedLoadedProfileData.sortPreference || 'default';
             updateSortBtnUI();
 
             document.querySelectorAll('.mastery-crown').forEach(crown => {
@@ -759,7 +835,7 @@
                 updateCellPosition(checkbox.id);
             });
 
-            sprites.forEach((_, rowIndex) => {
+            activeSprites.forEach((_, rowIndex) => {
                 updateRowVisibility(rowIndex);
                 checkRowMasteryStyle(rowIndex);
             });
@@ -773,6 +849,7 @@
             if (!activeProfileKey) return;
             try {
                 const state = getCurrentStateSnapshot();
+                cachedLoadedProfileData = state;
                 await set(ref(db, `profiles/${activeProfileKey}/data`), state);
             } catch (err) {
                 console.error("Error saving to Firebase:", err);
@@ -780,7 +857,6 @@
             }
         }
 
-        // Listen for profileNames list in real time
         function initProfileListListener() {
             const namesRef = ref(db, 'profileNames');
             onValue(namesRef, (snapshot) => {
@@ -790,7 +866,6 @@
                 const select = document.getElementById('profile-select');
                 const previousSelection = select.value;
 
-                // Clear existing dynamic options
                 select.innerHTML = `
                     <option value="">-- Select Profile --</option>
                     <option value="__NEW__">+ Add New Profile</option>
@@ -848,7 +923,6 @@
             } else {
                 nameInput.style.display = 'none';
                 if (val === activeProfileKey) {
-                    // Already loaded
                     pinInput.style.display = 'none';
                     actionBtn.style.display = 'none';
                     logoutBtn.style.display = 'inline-block';
@@ -886,7 +960,6 @@
                     return;
                 }
 
-                // Case-insensitive duplicate check
                 const isDuplicate = Object.keys(cachedProfileNames).some(
                     existingKey => existingKey.toLowerCase() === normalizedKey
                 ) || Object.values(cachedProfileNames).some(
@@ -900,14 +973,12 @@
 
                 setStatus("Creating profile...", "info");
                 try {
-                    // Double check server-side before creating
                     const existingSnap = await get(ref(db, `profileNames/${normalizedKey}`));
                     if (existingSnap.exists()) {
                         setStatus(`A profile named "${rawName}" already exists.`, "error");
                         return;
                     }
 
-                    // Capture whatever progress is currently on the page (from initial localStorage load)
                     const currentProgress = getCurrentStateSnapshot();
 
                     await set(ref(db, `profileNames/${normalizedKey}`), rawName);
@@ -917,11 +988,11 @@
                         data: currentProgress
                     });
 
-                    // Clear local browser cache so future empty loads start unmodified
                     localStorage.clear();
 
                     activeProfileKey = normalizedKey;
                     activeProfileDisplayName = rawName;
+                    cachedLoadedProfileData = currentProgress;
                     select.value = normalizedKey;
 
                     document.getElementById('new-profile-name').style.display = 'none';
@@ -974,6 +1045,7 @@
         function unloadProfile(resetDropdown = true) {
             activeProfileKey = null;
             activeProfileDisplayName = null;
+            cachedLoadedProfileData = null;
             if (resetDropdown) {
                 document.getElementById('profile-select').value = '';
             }
@@ -985,11 +1057,9 @@
             document.getElementById('sync-subtitle').textContent = "Select or create a profile to save progress to the cloud";
             setStatus("Profile locked. Showing unmodified board.", "info");
 
-            // Reset board to clean empty state
             applyStateToUI({});
         }
 
-        // Allow pressing Enter in PIN or Name inputs to submit
         document.getElementById('profile-pin').addEventListener('keydown', (e) => {
             if (e.key === 'Enter') handleProfileAction();
         });
@@ -1027,7 +1097,7 @@
             const uRows = Array.from(document.getElementById('checklist-table-body').querySelectorAll('tr.main-sprite-row'));
             const mRows = Array.from(document.getElementById('completed-table-body').querySelectorAll('tr.main-sprite-row'));
             
-            sprites.forEach((_, index) => updateRowVisibility(index));
+            activeSprites.forEach((_, index) => updateRowVisibility(index));
 
             if (activeFilterColumn) {
                 uRows.forEach(row => {
@@ -1255,10 +1325,14 @@
             if (!mRow) return;
             const nameCell = mRow.querySelector('.sprite-name-cell');
             
-            const sprite = sprites[rowIndex];
+            const sprite = activeSprites[rowIndex];
+            if (!sprite) return;
+
             let totalVariants = 0;
-            finishes.forEach(f => {
-                if (sprite.images && (sprite.images[f.toLowerCase()] !== undefined)) totalVariants++;
+            activeVariants.forEach(v => {
+                if (sprite.images && (sprite.images[v.key] !== undefined && sprite.images[v.key] !== '')) {
+                    totalVariants++;
+                }
             });
 
             const masteredCount = mRow.querySelectorAll('.checkbox-container').length;
@@ -1312,7 +1386,7 @@
                 updateCellPosition(checkbox.id);
             });
             
-            sprites.forEach((_, rowIndex) => {
+            activeSprites.forEach((_, rowIndex) => {
                 updateRowVisibility(rowIndex);
                 checkRowMasteryStyle(rowIndex);
             });
@@ -1324,7 +1398,6 @@
 
         function clearProgress() {
             const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-            
             checkboxes.forEach(cb => {
                 cb.checked = false;
             });
@@ -1338,7 +1411,7 @@
                 updateCellPosition(cb.id);
             });
             
-            sprites.forEach((_, rowIndex) => {
+            activeSprites.forEach((_, rowIndex) => {
                 updateRowVisibility(rowIndex);
                 checkRowMasteryStyle(rowIndex);
             });
@@ -1346,6 +1419,7 @@
             applyFilter();
 
             if (activeProfileKey) {
+                cachedLoadedProfileData = { checkboxes: {}, crowns: {}, sortPreference: currentSort };
                 syncStateToFirebase();
                 setStatus(`Cleared progress for "${activeProfileDisplayName}".`, "info");
             } else {
@@ -1368,8 +1442,8 @@
         window.unloadProfile = unloadProfile;
 
         // Initialize on page load
-        loadInitialLocalProgress();
         initProfileListListener();
+        loadCatalogFromDatabase();
     </script>
 </body>
 </html>
