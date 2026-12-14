@@ -135,7 +135,7 @@
             border-radius: 4px;
             cursor: pointer;
             font-weight: bold;
-            font-size: 0.75em;
+            font-size: 0.9em;
             transition: background-color 0.2s ease;
         }
         .sort-btn:hover { background-color: #5a6268; }
@@ -240,7 +240,7 @@
             padding: 0 !important;
         }
         tr.main-sprite-row td:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px !important; }
-        tr.main-sprite-row td:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px !important; }
+        tr.main-sprite-row td.last-visible-cell { border-top-right-radius: 8px; border-bottom-right-radius: 8px !important; }
         tr.main-sprite-row td {
             box-shadow: 0 8px 10px -3px rgba(0, 0, 0, 0.3);
             border-bottom: 1px solid #ddd !important;
@@ -560,7 +560,8 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        let activeVariants = []; // [{ key, label, cssClass, background, order, active }]
+        let allVariants = [];    // [{ key, label, cssClass, background, order, active }]
+        let visibleVariants = []; // Subset of allVariants required for current season filter
         let allSprites = [];     // [{ key, name, rarity, order, active, origin, origins, speciallabel, images }]
         let chaptersList = [];   // [{ key, name, order }]
 
@@ -654,6 +655,59 @@
             return String(rawOrigins).trim().toLowerCase() === target;
         }
 
+        function getRequiredVariantsForCurrentSeason() {
+            const matchingSprites = allSprites.filter(spriteMatchesSeasonFilter);
+            const required = allVariants.filter(v =>
+                matchingSprites.some(sprite =>
+                    sprite.images &&
+                    sprite.images[v.key] !== undefined &&
+                    sprite.images[v.key] !== ''
+                )
+            );
+            return required.length > 0 ? required : allVariants.filter(v => v.active === true);
+        }
+
+        function updateVisibleVariantColumns() {
+            visibleVariants = getRequiredVariantsForCurrentSeason();
+            const visibleCssClasses = new Set(visibleVariants.map(v => v.cssClass || v.key));
+
+            // If active column filter is hidden in this season view, reset it
+            if (activeFilterColumn && !visibleCssClasses.has(activeFilterColumn)) {
+                activeFilterColumn = null;
+                document.querySelectorAll('.filter-header').forEach(th => th.classList.remove('filter-active'));
+            }
+
+            // Update colgroup to match visible columns
+            document.getElementById('table-colgroup').innerHTML = buildColgroupHTML(visibleVariants);
+
+            // Update all colspan cells (spacers & Mastered Sprites banner)
+            const totalCols = visibleVariants.length + 1;
+            document.querySelectorAll('#checklist-table [data-dynamic-colspan]').forEach(el => {
+                el.setAttribute('colspan', totalCols);
+            });
+
+            // Toggle visibility of variant headers and cells
+            allVariants.forEach(v => {
+                const cssClass = v.cssClass || v.key;
+                const isVisible = visibleCssClasses.has(cssClass);
+                document.querySelectorAll(`.th-${cssClass}, .col-${cssClass}`).forEach(el => {
+                    el.style.display = isVisible ? '' : 'none';
+                });
+            });
+
+            // Apply rounded right border corners to the rightmost visible cell of each row
+            const lastVisibleVariant = visibleVariants[visibleVariants.length - 1];
+            const lastCssClass = lastVisibleVariant ? (lastVisibleVariant.cssClass || lastVisibleVariant.key) : null;
+            document.querySelectorAll('tr.main-sprite-row td.last-visible-cell').forEach(td => {
+                td.classList.remove('last-visible-cell');
+            });
+            if (lastCssClass) {
+                document.querySelectorAll(`tr.main-sprite-row td.col-${lastCssClass}`).forEach(td => {
+                    td.classList.add('last-visible-cell');
+                });
+            }
+        }
+
         function buildColgroupHTML(variants) {
             const nameColWidth = 245;
             const fixedVariantWidth = 110;
@@ -680,24 +734,24 @@
         }
 
         function buildTableStructure() {
-            const totalCols = activeVariants.length + 1;
-            const headerRowHTML = buildHeaderRowHTML(activeVariants);
+            const totalCols = allVariants.length + 1;
+            const headerRowHTML = buildHeaderRowHTML(allVariants);
 
-            document.getElementById('table-colgroup').innerHTML = buildColgroupHTML(activeVariants);
+            document.getElementById('table-colgroup').innerHTML = buildColgroupHTML(allVariants);
 
             document.getElementById('main-thead').innerHTML = `
                 ${headerRowHTML}
-                <tr class="card-spacer"><td colspan="${totalCols}"></td></tr>
+                <tr class="card-spacer"><td data-dynamic-colspan colspan="${totalCols}"></td></tr>
             `;
 
             document.getElementById('completed-header').innerHTML = `
-                <tr class="card-spacer"><td colspan="${totalCols}"></td></tr>
+                <tr class="card-spacer"><td data-dynamic-colspan colspan="${totalCols}"></td></tr>
                 <tr class="section-header-row completed-header-bg">
-                    <th colspan="${totalCols}">Mastered Sprites</th>
+                    <th data-dynamic-colspan colspan="${totalCols}">Mastered Sprites</th>
                 </tr>
-                <tr class="header-sub-spacer"><td colspan="${totalCols}"></td></tr>
+                <tr class="header-sub-spacer"><td data-dynamic-colspan colspan="${totalCols}"></td></tr>
                 ${headerRowHTML}
-                <tr class="card-spacer"><td colspan="${totalCols}"></td></tr>
+                <tr class="card-spacer"><td data-dynamic-colspan colspan="${totalCols}"></td></tr>
             `;
 
             tableBody.innerHTML = '';
@@ -737,7 +791,7 @@
                 mNameCell.innerHTML = uNameCell.innerHTML;
                 mRow.appendChild(mNameCell);
 
-                activeVariants.forEach((variant) => {
+                allVariants.forEach((variant) => {
                     const variantKey = variant.key;
                     const variantCssClass = variant.cssClass || variantKey;
                     const finishDisplayName = (variantKey === 'special' && specialOverride)
@@ -789,14 +843,14 @@
                 const uSpacer = document.createElement('tr');
                 uSpacer.id = `u-spacer-row-${index}`;
                 uSpacer.className = 'card-spacer';
-                uSpacer.innerHTML = `<td colspan="${totalCols}"></td>`;
+                uSpacer.innerHTML = `<td data-dynamic-colspan colspan="${totalCols}"></td>`;
                 tableBody.appendChild(uSpacer);
 
                 completedBody.appendChild(mRow);
                 const mSpacer = document.createElement('tr');
                 mSpacer.id = `m-spacer-row-${index}`;
                 mSpacer.className = 'card-spacer';
-                mSpacer.innerHTML = `<td colspan="${totalCols}"></td>`;
+                mSpacer.innerHTML = `<td data-dynamic-colspan colspan="${totalCols}"></td>`;
                 completedBody.appendChild(mSpacer);
             });
         }
@@ -816,9 +870,8 @@
                 const rawSprites = spritesSnap.val() || {};
                 const rawChapters = chaptersSnap.val() || {};
 
-                activeVariants = Object.entries(rawVariants)
+                allVariants = Object.entries(rawVariants)
                     .map(([key, val]) => ({ key, ...val }))
-                    .filter(v => v.active === true)
                     .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
 
                 allSprites = Object.entries(rawSprites)
@@ -832,12 +885,12 @@
 
                 buildSeasonFilterButtons();
 
-                if (activeVariants.length === 0 || allSprites.length === 0) {
-                    loadingBanner.textContent = "No active variants or sprites found in database.";
+                if (allVariants.length === 0 || allSprites.length === 0) {
+                    loadingBanner.textContent = "No variants or sprites found in database.";
                     return;
                 }
 
-                injectDynamicVariantStyles(activeVariants);
+                injectDynamicVariantStyles(allVariants);
                 buildTableStructure();
 
                 loadingBanner.style.display = 'none';
@@ -868,7 +921,6 @@
         }
 
         function getCurrentStateSnapshot() {
-            // Preserve any existing saved progress for variants not currently rendered
             const baseCheckboxes = (cachedLoadedProfileData && cachedLoadedProfileData.checkboxes)
                 ? { ...cachedLoadedProfileData.checkboxes }
                 : {};
@@ -1177,6 +1229,8 @@
         }
 
         function applyFilter() {
+            updateVisibleVariantColumns();
+
             const uRows = Array.from(document.getElementById('checklist-table-body').querySelectorAll('tr.main-sprite-row'));
             const mRows = Array.from(document.getElementById('completed-table-body').querySelectorAll('tr.main-sprite-row'));
             
@@ -1239,7 +1293,7 @@
             let totalVariants = 0;
             let masteredCount = 0;
 
-            activeVariants.forEach(v => {
+            allVariants.forEach(v => {
                 if (sprite.images && sprite.images[v.key] !== undefined && sprite.images[v.key] !== '') {
                     totalVariants++;
                     const crown = document.getElementById(`crown-${safeSpriteId}-${v.label}`);
@@ -1277,7 +1331,6 @@
 
             const isRowCompleteNow = isSpriteFullyMastered(rowIndex);
 
-            // Apply green cell styling immediately in place
             updateCellPosition(uniqueId);
 
             if (isCrownActive && !wasActive && content) {
@@ -1344,7 +1397,6 @@
                 return;
             }
 
-            // Build floating clone of the entire row before moving its contents
             const cloneTable = document.createElement('table');
             cloneTable.className = 'flying-row-clone';
             const colgroup = document.getElementById('table-colgroup');
@@ -1366,7 +1418,6 @@
             cloneTable.style.width = `${firstRect.width}px`;
             document.body.appendChild(cloneTable);
 
-            // Perform the actual DOM move and filter update
             applyFilter();
 
             const lastRect = targetRow.getBoundingClientRect();
@@ -1433,7 +1484,7 @@
             const isComplete = isSpriteFullyMastered(rowIndex);
             const matchesSeason = spriteMatchesSeasonFilter(sprite);
 
-            activeVariants.forEach(v => {
+            allVariants.forEach(v => {
                 if (sprite.images && sprite.images[v.key] !== undefined && sprite.images[v.key] !== '') {
                     const uniqueId = `${safeSpriteId}-${v.label}`;
                     const content = document.getElementById(`content-${uniqueId}`);
